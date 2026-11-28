@@ -1,7 +1,7 @@
 # Verification: wave-d-checker-batch (T3 drift-guard)
 
 - Stage/wave id: checker-batch-d (T3 audit only)
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/checker-batch-d` (branch `feat/checker-batch-d`, HEAD `fb1e7fb`)
+- Worktree: `.lane/trees/checker-batch-d` (branch `feat/checker-batch-d`, HEAD `fb1e7fb`)
 - Date (UTC): 2026-10-25
 - Auditor: drift-guard (read-only; no code fixed, nothing committed)
 - Spec read from disk: `openspec/changes/checker-batch-d/proposal.md`, `openspec/changes/checker-batch-d/specs/checkers/spec.md` (REQ-D94/D95/D98/D101/D102/G1, REQ-D96-DEFER), `openspec/changes/checker-batch-d/design.md`, `openspec/changes/checker-batch-d/tasks.md`, `AGENTS.md`

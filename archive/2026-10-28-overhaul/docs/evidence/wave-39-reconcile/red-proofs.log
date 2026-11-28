@@ -1,6 +1,6 @@
 # Red-proof log — wave-39-reconcile (issue #39, change remediate-39-reconcile)
 # Implementation under test: 38262a0 "feat(39-reconcile): read-only tracker-vs-queue reconcile diff command"
-# Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile
+# Worktree: .lane/trees/wave-39-reconcile
 # QA seat: verifier. Sabotage-only edits; every code/input sabotage restored. No commit/merge/push.
 # Scratch dir for all synthetic fixtures: /tmp/opencode/hr39qa (never the mission repo, never this repo's live files).
 
@@ -77,7 +77,7 @@
   `wave1-dispatch-tracker.md: OK`, `wave2-dispatch-tracker.md: OK`, `phase0-dispatch-tracker.md: OK`. PASS.
 
 ## 12. T5 wiring: `make reconcile TRACKER=<mission wave1>` — non-masking proven
-- `make reconcile TRACKER=/home/john/Projects/heretek-asset-manager/docs/sprints/wave1-dispatch-tracker.md`
+- `make reconcile TRACKER=<heretek-asset-manager>/docs/sprints/wave1-dispatch-tracker.md`
   → tool printed live diffs (`1 tracker(s) vs queue state (21 queue rows)` + W1-00 diff); make exit 2 (recipe failure
   propagated from tool exit 1 — NOT swallowed, no `-` prefix / `|| true` in the recipe). PASS.
 

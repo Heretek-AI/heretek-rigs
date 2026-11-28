@@ -1,6 +1,6 @@
 # Verification report — wave-39-reconcile (issue #39, change remediate-39-reconcile)
 
-- Stage/wave: `wave-39-reconcile` · Worktree: `/home/john/Projects/heretik-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+- Stage/wave: `wave-39-reconcile` · Worktree: `.lane/trees/wave-39-reconcile`
 - Commits under audit: `38262a0` (implementation) + `2a1c6a2` (evidence/QA report on top). `git status --short` clean at audit time.
 - Spec read: `AGENTS.md`, `openspec/changes/remediate-39-reconcile/proposal.md`, `specs/tracker-reconcile/spec.md` (REQ-R1..R4), `design.md`, `tasks.md` (T1–T6); implementer's `docs/reports/wave-39-reconcile-implementation.md`; QA `docs/reports/qa-wave-39-reconcile.md` + `docs/evidence/wave-39-reconcile/red-proofs.log`; `gh issue view 39` (OPEN) and `gh issue list` (no generate follow-up exists).
 - Auditor touched no worktree sources and no mission files: all sabotage/write probes ran against `/tmp/opencode/hr39audit/` copies. Mission md5s verified identical before/after every live read.
@@ -42,7 +42,7 @@
 
 ## Re-audit — wave-39-rework-1-reaudit (2026-10-23, rework cd262e6 + evidence 6f916cf) — drift-guard re-audit
 
-- Stage/wave: `wave-39-rework-1-reaudit` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+- Stage/wave: `wave-39-rework-1-reaudit` · Worktree: `.lane/trees/wave-39-reconcile`
 - Commits under audit: `cd262e6` (rework) + `6f916cf` (evidence on top). `git log --oneline -5` confirms; `git status --short` clean at audit time.
 - Spec read from disk first: this report (prior FAIL F1/F2 above), `openspec/changes/remediate-39-reconcile/tasks.md` (T6 now `[x]` with issue URL), `openspec/changes/remediate-39-reconcile/specs/`, `docs/reports/qa-wave-39-reconcile.md` (§Rework-1 re-verification), `docs/reports/wave-39-rework-1-implementation.md`, `docs/evidence/wave-39-reconcile/red-proofs.log` (§16), `AGENTS.md`.
 - Auditor touched no worktree sources and no mission files: all write probes ran against `/tmp/opencode/hr39reaudit/` copies. No commit/merge/push.
@@ -72,7 +72,7 @@
 
 ## Re-audit — wave-39-review2-reaudit (2026-10-23, review fixes d9b6504 + evidence 6d56b10) — drift-guard re-audit
 
-- Stage/wave: `wave-39-review2-reaudit` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+- Stage/wave: `wave-39-review2-reaudit` · Worktree: `.lane/trees/wave-39-reconcile`
 - Commits under audit: `d9b6504` (review fixes) + `6d56b10` (evidence/QA on top). `git log --oneline -6` confirms; `git status --short` clean at audit time (before this append; no commit/merge/push by this audit).
 - Spec read from disk first: this report (history above), `openspec/changes/remediate-39-reconcile/tasks.md` (T6 still `[x]` with issue #57 URL), `openspec/changes/remediate-39-reconcile/specs/tracker-reconcile/spec.md`, `docs/reports/qa-wave-39-reconcile.md` (§Review-fixes re-verification + F1 advisory), `docs/reports/wave-39-review-fixes-implementation.md`, `docs/evidence/wave-39-reconcile/red-proofs.log` (§17), `AGENTS.md`.
 - Auditor touched no worktree sources and no mission files: all probes ran against `/tmp/opencode/hr39reaudit2/` copies or fresh `tempfile` fixtures; mission repo never written.
@@ -112,7 +112,7 @@
 
 ## Re-audit — wave-39-optionA-reaudit (2026-10-23, Option A + perms df6e6cb + evidence c71f7f3) — drift-guard re-audit
 
-- Stage/wave: `wave-39-optionA-reaudit` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+- Stage/wave: `wave-39-optionA-reaudit` · Worktree: `.lane/trees/wave-39-reconcile`
 - Commits under audit: `df6e6cb` (Option A + perms) + `c71f7f3` (evidence/QA on top). `git log --oneline -4` confirms (`c71f7f3`, `df6e6cb`, `0e0bcc3`, `6d56b10`); `git status --short` clean at audit time (before this append; no commit/merge/push by this audit).
 - Spec read from disk first: this report (history above), `openspec/changes/remediate-39-reconcile/tasks.md` (T6 still `[x]` with issue #57 URL), `openspec/changes/remediate-39-reconcile/specs/tracker-reconcile/`, `docs/reports/qa-wave-39-reconcile.md` (§Re-verification 2026-10-23 wave-39-optionA-reverify), `AGENTS.md`.
 - Auditor modified no source files: all probes ran against `/tmp/opencode/hr39optionA/` + fresh `tempfile` fixtures; mission repo never written. Only this verification report is appended (uncommitted, per brief).

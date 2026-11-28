@@ -2,7 +2,7 @@
 
 Stage: `wave-41-policy-verifier` · change-id `remediate-41-policy-verifier`
 Commits under audit: `d8fdded` (implementation) + `dea5b74` (evidence: red-proofs + QA report)
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-41-policy-verifier`
+Worktree: `.lane/trees/wave-41-policy-verifier`
 Auditor: independent drift-guard (no fixes, no commits). Date (UTC): 2026-10-22.
 
 ## 1. Spec & contract inventory
@@ -47,7 +47,7 @@ Fail-closed paths enumerated and confirmed by test + CLI runs.
 - Secrets scan over `git diff 0a3db37..HEAD` (secret/token/key patterns) → only benign
   substrings (`tokenize`, `tokens`); no secret-shaped strings. Implementation/QA agree, and the
   scan was re-run, not trusted.
-- Mission repo (`/home/john/Projects/heretek-asset-manager`) opened read-only only
+- Mission repo (`<heretek-asset-manager>`) opened read-only only
   (`sed`/`grep`/verifier scans); `git diff --stat` there is empty (only pre-existing untracked
   strays) — untouched. Worktree `git status --short` clean.
 
@@ -84,7 +84,7 @@ with QA §6).
   (mission `Cargo.toml:28-29`, same `[workspace.lints.rust]` block that carries the `:38`
   `cast_possible_truncation` entry the spec names).
 - Evidence (read-only, re-runnable):
-  `python3 scripts/policy-verifier.py /home/john/Projects/heretek-asset-manager/Cargo.toml --known-lints scripts/policy-verifier.known-lints.txt`
+  `python3 scripts/policy-verifier.py <heretek-asset-manager>/Cargo.toml --known-lints scripts/policy-verifier.known-lints.txt`
   → exit 1 with `UNKNOWN LINT 'rust::unsafe_code' at ...Cargo.toml:28` and
   `UNKNOWN LINT 'rust::missing_docs' at ...Cargo.toml:29`.
   Both names are REAL toolchain lints (`rustc -W help` lists `unsafe-code` and `missing-docs`),
@@ -157,7 +157,7 @@ spot-checked independently (not trusted).
 ## R1. F1 resolution — CLEARED
 
 - Live corrected mission `Cargo.toml` with the CHECKED-IN snapshot, re-run read-only:
-  `python3 scripts/policy-verifier.py /home/john/Projects/heretek-asset-manager/Cargo.toml --known-lints scripts/policy-verifier.known-lints.txt`
+  `python3 scripts/policy-verifier.py <heretek-asset-manager>/Cargo.toml --known-lints scripts/policy-verifier.known-lints.txt`
   → exit 0 (`all 1 staged policy file(s) resolve`). The two false positives
   (`rust::unsafe_code`, `rust::missing_docs`) are gone.
 - Live stale `src/w3-06-staging/root-lints-reference.toml` with the checked-in

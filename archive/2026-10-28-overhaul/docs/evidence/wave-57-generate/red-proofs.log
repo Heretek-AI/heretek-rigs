@@ -104,21 +104,21 @@ NO-STUB-MARKERS
 || true scan:
 NO-PIPE-TRUE
 empty-catch scan:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/generate_trackers.py:368:    except ReconcileError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/generate_trackers.py:371:    except (AttributeError, TypeError, ValueError, KeyError) as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:63:    except OSError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:72:        except ReconcileError:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:74:        except OSError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:102:    except FileExistsError:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:108:    except OSError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:113:    except OSError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:120:    except OSError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:124:    except json.JSONDecodeError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:145:    except OSError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:171:    except ValueError:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:259:    except FileNotFoundError as exc:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:263:    except subprocess.TimeoutExpired:
-/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate/scripts/reconcile_model.py:272:    except json.JSONDecodeError as exc:
+.lane/trees/wave-57-generate/scripts/generate_trackers.py:368:    except ReconcileError as exc:
+.lane/trees/wave-57-generate/scripts/generate_trackers.py:371:    except (AttributeError, TypeError, ValueError, KeyError) as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:63:    except OSError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:72:        except ReconcileError:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:74:        except OSError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:102:    except FileExistsError:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:108:    except OSError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:113:    except OSError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:120:    except OSError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:124:    except json.JSONDecodeError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:145:    except OSError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:171:    except ValueError:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:259:    except FileNotFoundError as exc:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:263:    except subprocess.TimeoutExpired:
+.lane/trees/wave-57-generate/scripts/reconcile_model.py:272:    except json.JSONDecodeError as exc:
 secrets scan (credential-shaped):
 NO-CREDENTIAL-SHAPES
 shared-model import check:

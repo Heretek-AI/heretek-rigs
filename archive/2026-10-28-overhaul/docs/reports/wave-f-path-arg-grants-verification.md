@@ -1,6 +1,6 @@
 # Verification: wave-f-path-arg-grants (issue #91, stage path-arg-grants-91, T3 drift-guard)
 
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/path-arg-grants-91`
+Worktree: `.lane/trees/path-arg-grants-91`
 Branch: `feat/path-arg-grants-91` @ `5f4a530` (T1 commits + T2 evidence). Unity binding: N/A.
 Spec read from disk: `openspec/changes/path-arg-grants-91/{proposal.md,design.md,tasks.md,specs/scoped-args/spec.md}` + `AGENTS.md`.
 Evidence read from disk: `docs/evidence/wave-f-path-arg-grants-m0.md`, `docs/evidence/wave-f-path-arg-grants.md`,

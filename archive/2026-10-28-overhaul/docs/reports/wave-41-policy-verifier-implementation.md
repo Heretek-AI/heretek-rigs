@@ -2,7 +2,7 @@
 
 Stage: `wave-41-policy-verifier` · change-id `remediate-41-policy-verifier`
 (issue #41, policy-as-text defects hide until enforcement).
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-41-policy-verifier`
+Worktree: `.lane/trees/wave-41-policy-verifier`
 Branch: `remediate/41-policy-verifier`.
 
 ## Deliverables

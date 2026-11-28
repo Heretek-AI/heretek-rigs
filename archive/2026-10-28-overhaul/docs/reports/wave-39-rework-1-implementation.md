@@ -1,7 +1,7 @@
 # Wave-39 rework-1 — implementation report (drift-guard F1 + F2)
 
 Stage: `wave-39-rework-1` (change `remediate-39-reconcile`, issue #39, rework cycle 1 of max 3).
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+Worktree: `.lane/trees/wave-39-reconcile`
 Branch: `remediate/39-reconcile` (commit on top; no merge, no push).
 
 Binding inputs read from disk first: `docs/reports/wave-39-reconcile-verification.md`
@@ -72,7 +72,7 @@ No forbidden-dir edits (`specs/`, `rigs/`, `rosters/`, `registry/` untouched);
 `Makefile` + `scripts/verify-rigs.sh` untouched → V1–V9 byte-identical by
 construction (`git status` shows only the 4 files above + this report).
 Mission repo NEVER written: pre/post md5 of all 3 mission trackers OK,
-`git -C /home/john/Projects/heretek-asset-manager diff --stat` empty.
+`git -C <heretek-asset-manager> diff --stat` empty.
 
 ## Acceptance (exact commands, exit codes)
 

@@ -1,7 +1,7 @@
 # QA report: remediate-foundation (Wave 1, audit #66 M0-M3)
 
 - Stage/wave: remediate-foundation
-- Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-foundation
+- Worktree: .lane/trees/remediate-foundation
 - QA date (UTC): 2026-10-24
 - Implementation report reviewed: docs/reports/remediate-foundation-implementation.md
 - Spec: docs/REMEDIATION_IMPLEMENTATION_PROMPT.md (M0-M3, F1-F6, Gotchas 1-8)

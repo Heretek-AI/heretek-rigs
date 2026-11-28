@@ -19,7 +19,7 @@ writes (`Permission denied: edit`, see `docs/NOTES.md` M2).
     `fleet/skills-lock.json`) absent; `docker-compose.sidecars.yml` and
     `schemas/*.v1.schema.json` absent; external checkouts
     (`Heretek-Crew@5ffb1fc`, `.scratch/vendor/*`, openrig-core skills) unreadable
-    from this host (`permission.rejected` on `/home/john/Projects/Heretek-Crew/...`).
+    from this host (`permission.rejected` on `Heretek-AI/Heretek-Crew/...`).
   - Files modified: created `docker-compose.sidecars.yml` (loopback-only,
     pinned `tecnativa/docker-socket-proxy:0.5.0`, `heretek-devsec`/`heretek-mobile`
     isolation with `:ro` samples mounts); created 6 `schemas/*.v1.schema.json`
@@ -171,7 +171,7 @@ and `scripts/audit_loop.py` spawns the next triad audit.
 Execution context: OpenCode file-tool-only run. `default.shell` probe
 (`pwd; git rev-parse --show-toplevel; ls`) returned
 `{"type":"permission.rejected","message":"This non-interactive run cannot ask the user for permission..."}`.
-External-path reads (`/home/john/Projects/Heretek-Crew`, `/home/john/Projects/openrig-workspace/openrig`)
+External-path reads (`Heretek-AI/Heretek-Crew`, `Heretek-AI/openrig`)
 returned `permission.rejected`. Therefore `python3 scripts/generate-rigs.py`,
 `./scripts/verify-rigs.sh --check-only`, `./scripts/bootstrap-pi-seats.sh --all --dry-run`,
 and `python3 ./scripts/audit_loop.py --self-test` could NOT be executed here, and generated
@@ -1778,7 +1778,7 @@ alone). `AUDIT_REPORT_FINDINGS.md` left untouched. Reading order followed:
   / HR-5.1-locked-unmaterialized (disk half) / HR-6.1-unbuilt-catalog
   / HR-8.1-not-generated (execution half) / HR-8.2-gate-red
   - Root cause: generated trees absent on disk (Globs above); generator inputs
-    (`/home/john/Projects/Heretek-Crew` charter source, `.scratch/vendor/*`
+    (`Heretek-AI/Heretek-Crew` charter source, `.scratch/vendor/*`
     5 pinned clones, `openrig-core` skills) unreadable from this host
     (`permission.rejected` on external paths; `.scratch/` has no `vendor/`).
     `generate_all()` correctly dies (`missing pinned repository directory`)
@@ -3301,7 +3301,7 @@ mandated command plus the audit's live recipes. Pre-reqs resolved first:
 `vercel-labs_agent-skills@063bee9`; M0 `ls | wc -l` = 5).
 `Heretek-Crew` present at allowed descendant `0b41346`;
 `openrig-core` skills resolved at
-`/home/john/Projects/openrig-workspace/openrig/.../skills`;
+`Heretek-AI/openrig/.../skills`;
 `rig@0.6.11 (379f0a0d)` + `pi@1.3.0` installed pinned per §3.2;
 `pyyaml`/`jsonschema` via `pip --user` (PEP 668 env);
 `HERETEK_RIGS_ALLOW_DIRTY=1` used (checkout dirty only via
@@ -6790,7 +6790,7 @@ digest value.
 
 ```bash
 export HERETEK_RIGS_ALLOW_DIRTY=1 && python3 ./scripts/generate-rigs.py
-# -> wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs (exit 0)
+# -> wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs (exit 0)
 bash ./scripts/verify-rigs.sh --check-only
 # -> SUMMARY: 22 checks passed, 0 failed. (exit 0)
 ./scripts/verify-rigs.sh --check-only
@@ -7347,7 +7347,7 @@ triad audit after a shell host turns the gate green.
 
 ## 2026-10-19 — Shell-capable remediation pass (2 open findings: HR-7.2-events-version P1, HR-8.1-dirty-worktree P2)
 
-Execution context: shell-capable run in `/home/john/Projects/heretek-rig-workspace/heretek-rigs`
+Execution context: shell-capable run in `Heretek-AI/heretek-rigs`
 at HEAD `e91e914dceb2d4433b2a2a93df6c93dfa57da433`. All proof/verification commands below
 were executed live; verbatim outputs recorded. No `STATUS: NO_FINDINGS` claimed — the next
 triad audit (`scripts/audit_loop.py`) must re-verify from scratch. `AUDIT_REPORT_FINDINGS.md`
@@ -7408,7 +7408,7 @@ so this pass reproduced, re-baked via regen, and proved green.
 - Verification (verbatim, explicitly labeled dev regen):
   - `HERETEK_RIGS_ALLOW_DIRTY=1 python3 scripts/generate-rigs.py` →
     `wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry
-    views under /home/john/Projects/heretek-rig-workspace/heretek-rigs`, exit `0`.
+    views under Heretek-AI/heretek-rigs`, exit `0`.
   - `HERETEK_RIGS_ALLOW_DIRTY=1 python3 scripts/generate-rigs.py --check-idempotent` →
     same `wrote ...` lines x2 + `idempotence check passed (two consecutive runs
     byte-identical)`, exit `0`; `git status --porcelain | wc -l` still `359`
@@ -7501,7 +7501,7 @@ baked with session lines as part of commit-all.
 ### Verification (post-commit, clean tracked tree; verbatim)
 
 `python3 scripts/generate-rigs.py`
-# -> wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs; exit 0
+# -> wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs; exit 0
 ./scripts/verify-rigs.sh --check-only
 # -> SUMMARY: 22 checks passed, 0 failed.; exit 0
 ./scripts/bootstrap-pi-seats.sh --all --dry-run --allow-missing-secrets
@@ -8474,7 +8474,7 @@ the tarball `diff -r` on a networked host.
 
 ```bash
 HERETEK_RIGS_ALLOW_DIRTY=1 python3 ./scripts/generate-rigs.py
-# -> wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs (exit 0)
+# -> wrote 51 specialist AgentSpecs, 62 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs (exit 0)
 #    (plain run without the flag correctly exits 2: refusing to bake provenance on a dirty checkout)
 ./scripts/verify-rigs.sh --check-only
 # -> SUMMARY: 22 checks passed, 0 failed. (exit 0)
@@ -10073,7 +10073,7 @@ available. Reading order followed: `AUDIT_REPORT_FINDINGS.md` (114 lines,
 
 ```bash
 HERETEK_RIGS_ALLOW_DIRTY=1 python3 ./scripts/generate-rigs.py
-# -> wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs
+# -> wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs
 ./scripts/verify-rigs.sh --check-only
 # -> SUMMARY: 22 checks passed, 0 failed. EXIT:0
 ./scripts/bootstrap-pi-seats.sh --all --dry-run

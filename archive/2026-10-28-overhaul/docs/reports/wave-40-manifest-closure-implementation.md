@@ -79,7 +79,7 @@ the package. `PATH` is never consulted; no network; no `node_modules` probing.
 
 ## No-live-mutation record
 
-The mission repo (`/home/john/Projects/heretek-asset-manager`, zero commits)
+The mission repo (`<heretek-asset-manager>`, zero commits)
 was only read (`package.json` × 4 probed, `tsconfig` × 2, `ci.yml` × 1, all
 grounding the four fixed pins). Nothing was written outside this worktree.
 All fixtures synthetic under `/tmp` (`/tmp/t4demo`, `/tmp/t4-react`,

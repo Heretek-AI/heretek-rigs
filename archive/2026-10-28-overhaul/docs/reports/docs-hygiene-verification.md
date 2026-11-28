@@ -1,6 +1,6 @@
 # docs-hygiene verification (scoped docs-only audit)
 
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/docs-hygiene`
+- Worktree: `.lane/trees/docs-hygiene`
 - Stage/wave id: `docs-hygiene-audit`
 - Base: `50d39b0` (Merge PR #58)
 - Commits under audit (confirmed via `git log --oneline -3`):

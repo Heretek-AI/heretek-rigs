@@ -1,6 +1,6 @@
 # QA report — wave-39-reconcile (issue #39, change remediate-39-reconcile)
 
-- Stage/wave: `wave-39-reconcile` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+- Stage/wave: `wave-39-reconcile` · Worktree: `.lane/trees/wave-39-reconcile`
 - Implementation under test: `38262a0` (`feat(39-reconcile): read-only tracker-vs-queue reconcile diff command`)
 - Date (UTC): 2026-10-23 · Verifier: QA seat (sabotage-only; no commit/merge/push)
 - Evidence: `docs/evidence/wave-39-reconcile/red-proofs.log` (+ `/tmp/opencode/hr39qa/` scratch fixtures, live-run output)

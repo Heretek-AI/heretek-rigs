@@ -1,6 +1,6 @@
 === QA red-proofs log: remediate-foundation (M0-M3) ===
 date: 2026-10-24T03:59:51Z
-worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-foundation
+worktree: .lane/trees/remediate-foundation
 head: 3d9851a
 
 --- Sabotage 1: render terminal-deny removal (verify-rigs V12 + source assert) ---

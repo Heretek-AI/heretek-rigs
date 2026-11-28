@@ -1,6 +1,6 @@
 # Verification report — wave-57-generate (issue #57, change issue-57-generate-trackers)
 
-- Stage/wave: `wave-57-generate` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate` · Branch: `feat/57-generate-trackers @ 3495e33`
+- Stage/wave: `wave-57-generate` · Worktree: `.lane/trees/wave-57-generate` · Branch: `feat/57-generate-trackers @ 3495e33`
 - Spec read from disk first: `AGENTS.md`, `openspec/changes/issue-57-generate-trackers/specs/generate-trackers/spec.md` (REQ-G1..G5), `tasks.md` (G-T1..G-T5), `docs/reports/wave-57-generate-implementation.md`, `docs/evidence/wave-57-generate/red-proofs.log` (212 lines).
 - Diff under audit: `git diff main --stat` = 8 files (`Makefile`, `scripts/generate_trackers.py` new, `scripts/reconcile.py`, `scripts/reconcile_model.py` new, `scripts/verify-rigs.sh`, `tests/test_generate_trackers.py` new, plus the implementation report and red-proofs.log). `git status --short` is clean (empty). `git diff main -- specs/ rigs/ rosters/ registry/` is empty — the one rule holds.
 

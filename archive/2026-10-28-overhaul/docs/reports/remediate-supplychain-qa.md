@@ -1,7 +1,7 @@
 # QA report — remediate-supplychain (Wave 4, M9–M10, audit #66) — FINAL wave
 
 - Stage: `remediate-supplychain` | Branch: `remediate/audit-66-p0-p1-supplychain`
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-supplychain`
+- Worktree: `.lane/trees/remediate-supplychain`
 - QA date (UTC): 2026-10-24 | Verdict: **PASS** (with 3 honest follow-ups, none merge-blocking)
 - Implementation report: `docs/reports/remediate-supplychain-implementation.md`
 - Evidence: `docs/evidence/remediate-supplychain/red-proofs.log`

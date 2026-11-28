@@ -1,6 +1,6 @@
 # Red-proof log: wave-43-regen-gate (remediate-43-regen-gate)
 
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-43-regen-gate`
+Worktree: `.lane/trees/wave-43-regen-gate`
 Commits under test: `32c1233` (implementation) + `5748758` (reports) — confirmed via `git log --oneline -3`.
 QA date (UTC): 2026-10-22. All sabotage edits reverted; no commits made by QA.
 

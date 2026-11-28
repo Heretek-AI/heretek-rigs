@@ -75,7 +75,7 @@ entry (already `.gitignore`d, invisible to porcelain).
   passed, 2 failed` with ONLY the V7 block failing (coverage fail +
   genotype fail), all 22 pre-existing checks green; restored → 23/0
 - T4c regen: `env -u HERETEK_RIGS_ALLOW_DIRTY python3 scripts/generate-rigs.py
-  --crew-source …/Heretek-Crew --vendor-dir …/.scratch/vendor` → `REGEN-OK`,
+  --crew-source …/Heretek-Crew --vendor-dir ….scratch/vendor` → `REGEN-OK`,
   post-regen diff = `resolvedCommit`/`canonicalUrl` SHA advance only
 - `openspec validate remediate-43-regen-gate` → `Change … is valid`
 

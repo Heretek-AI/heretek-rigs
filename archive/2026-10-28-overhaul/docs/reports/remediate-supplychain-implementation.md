@@ -3,7 +3,7 @@
 - Stage id: `remediate-supplychain` (FINAL wave: M9 supply-chain + M10 final pass + PR)
 - Branch: `remediate/audit-66-p0-p1-supplychain`
 - Base: `27876bd` (Waves 1–3 merged on main: 28 verify checks, 248 unit tests)
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-supplychain`
+- Worktree: `.lane/trees/remediate-supplychain`
 - Unity binding: none. No stubs/`TODO`s/placeholders added; no test skipped, weakened, or deleted
   (one genuinely-stale test updated in its own commit per brief rule 4, reason in `docs/NOTES.md`).
 

@@ -1,5 +1,5 @@
 # Red-proof log: wave-44-42-queue-json
-# Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-44-42-queue-json
+# Worktree: .lane/trees/wave-44-42-queue-json
 # Commit under test: 9a8c272
 # Protocol: 7-step sabotage per check (identify, minimal defect, inject, RED assert, restore, clean verify, log).
 --- baseline ---

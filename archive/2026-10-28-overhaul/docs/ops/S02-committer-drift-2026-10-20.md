@@ -11,7 +11,7 @@ Per charter §1 / §6, this seat does not execute stage+commit. This report is t
 
 ## Live verification (read-only git only, this turn)
 
-All commands run in /home/john/Projects/heretek-rig-workspace/heretek-rigs-selftakeover (cwd from session env).
+All commands run in <heretek-rigs-selftakeover> (cwd from session env).
 
 1. rig whoami --json — exit 0. Identity: rig heretek-omni-fleet, logicalId delivery.git-drift-coord, session delivery-git-drift-coord@heretek-omni-fleet.
 2. rig queue show qitem-20261020060916-6bda2c374d7ab9ee --full — exit 0. Body confirms committer slice: stage+commit S02 tree on base 5428fa9 init (src/*, include/*, tests/*, root CMakeLists.txt, build.sh, CMakePresets.json).

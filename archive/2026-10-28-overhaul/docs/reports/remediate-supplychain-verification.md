@@ -1,7 +1,7 @@
 # Verification report — remediate-supplychain (Wave 4, M9–M10, audit #66) — FINAL / MERGE GATE
 
 - Stage: `remediate-supplychain` | Branch: `remediate/audit-66-p0-p1-supplychain` | Base: `27876bd`
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-supplychain`
+- Worktree: `.lane/trees/remediate-supplychain`
 - Auditor: drift-guard (independent; no source files modified — this report is the only new file)
 - Inputs read from disk: `AGENTS.md`; `docs/REMEDIATION_IMPLEMENTATION_PROMPT.md` (M9, M10, Definition of done, PR body format, Gotchas); `docs/reports/remediate-supplychain-implementation.md`; `docs/reports/remediate-supplychain-qa.md`; `docs/evidence/remediate-supplychain/red-proofs.log`; `docs/NOTES.md` (full, through M10 + semgrep hardening)
 - Verdict: **PASS** (reasoning below; zero numbered findings)

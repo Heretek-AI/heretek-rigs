@@ -1,7 +1,7 @@
 # Implementation report: wave-44-42-queue-json (heretek-rigs #44 + #42, one upstream issue)
 
 Stage: wave-44-42-queue-json · Branch: remediate/44-42-queue-json ·
-Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-44-42-queue-json
+Worktree: .lane/trees/wave-44-42-queue-json
 
 Satisfies T6 of BOTH `remediate-44-json-trailer` and `remediate-42-create-receipt`
 (single combined report for the combined wave).

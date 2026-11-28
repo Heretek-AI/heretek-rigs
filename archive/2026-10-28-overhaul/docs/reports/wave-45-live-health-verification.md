@@ -1,7 +1,7 @@
 # Verification report: wave-45-live-health (independent adversarial audit)
 
 - Stage/wave id: `wave-45-live-health` | Change id: `remediate-45-live-health` | Issue #45
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-45-live-health`
+- Worktree: `.lane/trees/wave-45-live-health`
 - Commits under audit: `761b1ac` (implementation) + `2ba7dd0` (QA evidence)
 - Auditor date (UTC): 2026-10-22. No production code touched; all checks re-run independently.
 

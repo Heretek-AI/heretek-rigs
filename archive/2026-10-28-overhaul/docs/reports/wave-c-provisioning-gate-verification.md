@@ -1,7 +1,7 @@
 # T3 drift-guard verification — Wave C provisioning-gate-74 (issue #74, gate-only)
 
 - Stage id: `provisioning-gate-74` (T3 audit only; no code fixed, no code changed by auditor)
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74`
+- Worktree: `.lane/trees/provisioning-gate-74`
 - Branch: `feat/provisioning-gate-74` @ `9308017` (T1 `493cb98` + T2 evidence `9308017`)
 - Date (UTC): 2026-10-25
 - Spec read from disk: `openspec/changes/provisioning-gate-74/proposal.md`,

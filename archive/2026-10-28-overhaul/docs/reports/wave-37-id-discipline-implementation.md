@@ -1,7 +1,7 @@
 # Implementation report — wave-37-id-discipline (remediate-37-id-discipline)
 
 - Stage/wave id: `wave-37-id-discipline` (change `remediate-37-id-discipline`)
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-37-id-discipline`
+- Worktree: `.lane/trees/wave-37-id-discipline`
 - Branch: `remediate/37-id-discipline` (base `origin/main @ 39e45b6`)
 - GitHub issue: #37 — "Queue list view truncates qitem IDs; pasted IDs fail not-found"
 - Date (UTC): 2026-10-22
@@ -56,7 +56,7 @@ in any of the four files (pinned by `tests/test_queue_id_discipline.py`).
   (gitignored, not cloned into worktrees). Resolved by pointing at the main
   checkout's pins read-only:
   `HERETEK_RIGS_ALLOW_DIRTY=1 python3 scripts/generate-rigs.py --vendor-dir
-  /home/john/Projects/heretek-rig-workspace/heretek-rigs/.scratch/vendor`
+  .scratch/vendor`
   → exit 0 ("wrote 51 specialist AgentSpecs, 68 shared skills, 8 RigBundles…").
 - Diff: 182 files — 4 source files + Makefile/test/report plus 153
   `startup/context.md` leaves (specs/ + rigs/) carrying the new primer, plus

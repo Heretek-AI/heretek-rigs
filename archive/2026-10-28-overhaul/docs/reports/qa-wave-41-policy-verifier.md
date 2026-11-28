@@ -2,7 +2,7 @@
 
 Stage: `wave-41-policy-verifier` · change-id `remediate-41-policy-verifier`
 Implementation commit under test: `d8fdded`
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-41-policy-verifier`
+Worktree: `.lane/trees/wave-41-policy-verifier`
 Date (UTC): 2026-10-22 · Verifier: QA seat (sabotage-only; nothing committed, merged, or pushed)
 
 ## Verdict: QA-CLEAN (no blocking findings)
@@ -59,7 +59,7 @@ No vacuous checks found. Every acceptance check turns RED under minimal targeted
 - Live `Cargo.toml:38` = `cast_possible_truncation = "deny"` — matches the corrected anchor.
 - `pipelines/w2-07-ci-reconciled.yml` carries the proven steps (`run: pnpm lint`,
   `format:check`, `typecheck`; `run: pnpm unit` + `cargo fmt`/`clippy`/`test`).
-- Mission repo (`/home/john/Projects/heretek-asset-manager`) only read (`sed`/`grep`);
+- Mission repo (`<heretek-asset-manager>`) only read (`sed`/`grep`);
   `git status` there shows zero tracked modifications (only pre-existing untracked strays),
   no commits, no pushes.
 
@@ -238,7 +238,7 @@ No vacuous checks: every new behavior turns RED under minimal targeted sabotage.
 - F1b live stale `root-lints-reference.toml`, bare → exit 1 with EXACTLY ONE finding
   (`clippy::cast_lossy` at `:28`; `1 finding(s)`).
 - F2 stale-pin bare → exit 1 STALE (see section 2(b)).
-- Mission repo (`/home/john/Projects/heretek-asset-manager`): read-only scans,
+- Mission repo (`<heretek-asset-manager>`): read-only scans,
   `git diff --stat` empty (tracked tree untouched).
 
 ## 4. Scope — PASS

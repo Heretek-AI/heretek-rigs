@@ -1,6 +1,6 @@
 # Verification: spec-57-generate (issue-57 generate-trackers, spec-only stage)
 
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/spec-57-generate`
+Worktree: `.lane/trees/spec-57-generate`
 Branch: `docs/issue-57-generate-trackers` @ `8383729` (log: `8383729 / 6fd6611 / 88af294`).
 Stage under audit: spec authoring only — no `scripts/`/`tests/`/`Makefile` implementation expected.
 Inputs read from disk: `AGENTS.md`, `git diff main`, plan (`/home/john/.opencode/plan/issue-57-generate-trackers-plan.md`),

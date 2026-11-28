@@ -70,19 +70,19 @@ FAIL: test_staged_stale_toml_fails_then_fixed_passes (tests.test_policy_verifier
 # No mission-repo file was written (read-only scans; mission `git diff --stat` empty).
 #
 # F1-RED (pre-fix, live corrected Cargo.toml vs shipped 7-entry snapshot):
-#   Command: python3 scripts/policy-verifier.py /home/john/Projects/heretek-asset-manager/Cargo.toml --known-lints scripts/policy-verifier.known-lints.txt
+#   Command: python3 scripts/policy-verifier.py <heretek-asset-manager>/Cargo.toml --known-lints scripts/policy-verifier.known-lints.txt
 #   Output: policy-verifier: UNKNOWN LINT 'rust::unsafe_code' at .../Cargo.toml:28 (no such lint in the pinned toolchain snapshot)
 #           policy-verifier: UNKNOWN LINT 'rust::missing_docs' at .../Cargo.toml:29 (no such lint in the pinned toolchain snapshot)
 #           policy-verifier: 2 finding(s) in 1 file(s); policy text does not resolve.
 #   Exit: 1 (false positives on REAL toolchain lints — the reported defect, reproduced).
 # F1-GREEN (post-fix, same live file, bare invocation through the new default pin path):
-#   Command: python3 scripts/policy-verifier.py /home/john/Projects/heretek-asset-manager/Cargo.toml
+#   Command: python3 scripts/policy-verifier.py <heretek-asset-manager>/Cargo.toml
 #   Output: policy-verifier: all 1 staged policy file(s) resolve against the pinned authority.
 #   Exit: 0. The vendored tests/fixtures/policy-verifier/live-corrected-lints.toml
 #   copy scanned with the CHECKED-IN snapshot likewise exits 0
 #   (test_vendored_live_corrected_table_passes_checked_in_snapshot).
 # F1-TRUE-POSITIVE (live stale reference post-fix — no masking by the expansion):
-#   Command: python3 scripts/policy-verifier.py /home/john/Projects/heretek-asset-manager/src/w3-06-staging/root-lints-reference.toml
+#   Command: python3 scripts/policy-verifier.py <heretek-asset-manager>/src/w3-06-staging/root-lints-reference.toml
 #   Output: policy-verifier: UNKNOWN LINT 'clippy::cast_lossy' at .../root-lints-reference.toml:28 (no such lint in the pinned toolchain snapshot)
 #           policy-verifier: 1 finding(s) in 1 file(s); policy text does not resolve.
 #   Exit: 1 — exactly ONE finding (cast_lossy only; unsafe_code/missing_docs quiet).
@@ -122,7 +122,7 @@ FAIL: test_staged_stale_toml_fails_then_fixed_passes (tests.test_policy_verifier
 #   python3 -m unittest discover -s tests → Ran 127 tests, OK, exit 0.
 #
 # F1a — live corrected Cargo.toml, bare scan (MUST exit 0; was exit 1 + 2 FPs):
-#   Command: python3 scripts/policy-verifier.py /home/john/Projects/heretek-asset-manager/Cargo.toml
+#   Command: python3 scripts/policy-verifier.py <heretek-asset-manager>/Cargo.toml
 #   Output: policy-verifier: all 1 staged policy file(s) resolve against the pinned authority.
 #   Exit: 0 (PASS — false positives gone).
 # F1b — live stale reference root-lints-reference.toml (MUST exit 1, ONLY cast_lossy):
@@ -298,7 +298,7 @@ FAIL: test_staged_stale_toml_fails_then_fixed_passes (tests.test_policy_verifier
 #
 # F1/F2 REGRESSION (live mission repo, read-only; mission `git diff --stat` empty):
 #   F1a live corrected Cargo.toml, bare: `python3 scripts/policy-verifier.py
-#     /home/john/Projects/heretek-asset-manager/Cargo.toml` → exit 0
+#     <heretek-asset-manager>/Cargo.toml` → exit 0
 #     (`all 1 staged policy file(s) resolve`). No false positives.
 #   F1b live stale root-lints-reference.toml, bare → exit 1 with EXACTLY ONE finding:
 #     `UNKNOWN LINT 'clippy::cast_lossy' at .../root-lints-reference.toml:28 ...`

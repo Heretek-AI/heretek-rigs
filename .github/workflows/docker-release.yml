@@ -32,9 +32,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  id-token: write
-  attestations: write
 
 concurrency:
   group: docker-release-${{ github.ref }}
@@ -63,6 +60,12 @@ jobs:
     name: Build ${{ matrix.target }}
     needs: verify-fleet
     runs-on: ubuntu-24.04
+    # Only this job pushes to ghcr.io and files the build attestation.
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
@@ -106,6 +109,9 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    # Pulls the just-published image from ghcr.io with the job token.
+    permissions:
+      packages: read
     strategy:
       fail-fast: true
       matrix:

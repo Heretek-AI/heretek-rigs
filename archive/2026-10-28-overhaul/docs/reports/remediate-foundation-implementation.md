@@ -2,7 +2,7 @@
 
 - Stage id: remediate-foundation (Wave 1 of audit #66 remediation)
 - Branch: remediate/audit-66-p0-p1-foundation
-- Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-foundation
+- Worktree: .lane/trees/remediate-foundation
 - Spec: docs/REMEDIATION_IMPLEMENTATION_PROMPT.md (M0, M1, M2, M3 + Verified facts F1–F6, Gotchas 1–8)
 
 ## Deliverables

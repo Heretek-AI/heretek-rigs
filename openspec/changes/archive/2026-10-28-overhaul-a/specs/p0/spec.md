@@ -15,7 +15,7 @@ The `rig` relay in `scripts/seat-sandbox.sh` MUST validate before exec: `argv[1]
 - When the relay receives `--body-file <secret-store-file>` it exits non-zero naming the refusal; when it receives an in-scope file with matching `--source` and valid `--note` it execs `rig`.
 
 ### Requirement: REQ-A2 — hermetic regen
-`generate-rigs.py` MUST NOT crash on Python without `TarFile.extract(filter=)` (feature-detect and degrade to a verified-safe path) and MUST regenerate without `/home/john/Projects/Heretek-Crew` or `.scratch/vendor` (hermetic charter fallback + snapshot/restore with `skills-lock.json` tree-hash verification). `--check-idempotent` MUST pass with `--crew-source /nonexistent/crew --vendor-dir /nonexistent/vendor`.
+`generate-rigs.py` MUST NOT crash on Python without `TarFile.extract(filter=)` (feature-detect and degrade to a verified-safe path) and MUST regenerate without `Heretek-AI/Heretek-Crew` or `.scratch/vendor` (hermetic charter fallback + snapshot/restore with `skills-lock.json` tree-hash verification). `--check-idempotent` MUST pass with `--crew-source /nonexistent/crew --vendor-dir /nonexistent/vendor`.
 
 #### Scenario: hermetic idempotence
 - When idempotence runs with nonexistent crew/vendor dirs it prints the byte-identical pass line with exit 0.

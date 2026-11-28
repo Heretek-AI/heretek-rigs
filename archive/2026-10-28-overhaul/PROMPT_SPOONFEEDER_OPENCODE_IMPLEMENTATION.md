@@ -33,9 +33,9 @@ You are building `heretek-rigs`: the 51 `Heretek-Crew` autonomous specialist age
 
 | Resource | Path |
 |---|---|
-| Target Repository | `/home/john/Projects/heretek-rig-workspace/heretek-rigs` (or `git rev-parse --show-toplevel`) |
-| `Heretek-Crew` Reference Checkout | `/home/john/Projects/Heretek-Crew` (commit `5ffb1fc` or descendant `0b41346` where `roles/` is identical) |
-| `openrig` Reference Checkout | `/home/john/Projects/openrig-workspace/openrig` (schemas at `docs/reference/schemas/*.v1.schema.json`) |
+| Target Repository | `Heretek-AI/heretek-rigs` (or `git rev-parse --show-toplevel`) |
+| `Heretek-Crew` Reference Checkout | `Heretek-AI/Heretek-Crew` (commit `5ffb1fc` or descendant `0b41346` where `roles/` is identical) |
+| `openrig` Reference Checkout | `Heretek-AI/openrig` (schemas at `docs/reference/schemas/*.v1.schema.json`) |
 | Scratch & Vendor Clones (`.gitignore`d) | `.scratch/` and `.scratch/vendor/<owner>_<repo>` |
 | Tools Prefix (`$HERETEK_TOOLS`) | `$HOME/.local/share/heretek-rigs/tools` |
 | Secrets Directory (`$HERETEK_SECRETS`) | `$HOME/.config/heretek-rigs/secrets` (dir mode `0700`, files mode `0600`) |
@@ -174,8 +174,8 @@ test -f .gitignore && test -f docs/NOTES.md && test "$(ls .scratch/vendor | wc -
 ### Milestone 1 (M1): OpenRig v1 Schemas, Custom Policies, Sidecars & `.env.example`
 
 **Do:**
-1. Copy the 6 `*.v1.schema.json` files from `/home/john/Projects/openrig-workspace/openrig/docs/reference/schemas/` into `schemas/`.
-2. Copy `/home/john/Projects/Heretek-Crew/docker-compose.sidecars.yml` into `docker-compose.sidecars.yml`.
+1. Copy the 6 `*.v1.schema.json` files from `Heretek-AI/openrig/docs/reference/schemas/` into `schemas/`.
+2. Copy `Heretek-AI/Heretek-Crew/docker-compose.sidecars.yml` into `docker-compose.sidecars.yml`.
 3. Create `.env.example` verbatim:
 ```dotenv
 # Heretek-Rigs Environment & Secret Configuration Template (Fail-Closed)
@@ -1205,7 +1205,7 @@ def load_render_seat_module(repo_root: Path):
 def resolve_default_openrig_core(repo_root: Path) -> Path:
     candidates = [
         repo_root.parent.parent / "openrig-workspace/openrig/packages/daemon/assets/plugins/openrig-core/skills",
-        Path("/home/john/Projects/openrig-workspace/openrig/packages/daemon/assets/plugins/openrig-core/skills"),
+        Path(os.path.expanduser("~/Projects/openrig-workspace/openrig/packages/daemon/assets/plugins/openrig-core/skills")),
     ]
     try:
         npm_root = subprocess.check_output(["npm", "root", "-g"], text=True, stderr=subprocess.DEVNULL).strip()
@@ -2050,7 +2050,7 @@ See `SETUP.md`. Seed seats with `python3 scripts/seed-rig.py rigs/{rig_slug}/rig
 
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
-    default_crew = Path("/home/john/Projects/Heretek-Crew")
+    default_crew = Path(os.path.expanduser("~/Projects/Heretek-Crew"))
     default_vendor = repo_root / ".scratch/vendor"
     default_core = resolve_default_openrig_core(repo_root)
 

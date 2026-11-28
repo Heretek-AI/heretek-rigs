@@ -1,6 +1,6 @@
 # Implementation report — wave-39-review-fixes (change remediate-39-reconcile)
 
-- Stage/wave: `wave-39-review-fixes` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile` · Branch: `remediate/39-reconcile`
+- Stage/wave: `wave-39-review-fixes` · Worktree: `.lane/trees/wave-39-reconcile` · Branch: `remediate/39-reconcile`
 - Spec read from disk first: `AGENTS.md` (binding: no hand-edits under `specs/ rigs/ rosters/ registry/` — none made), `scripts/reconcile.py` `propose_cell` (~321-330), `diff_row` note extraction (~363-365) + proposal sites (~376/383/395), `main` try/except (~448-521).
 - Scope: EXACTLY the two principal-approved review items, nothing else.
 

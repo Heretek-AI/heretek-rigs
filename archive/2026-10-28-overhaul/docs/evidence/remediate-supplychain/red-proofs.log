@@ -89,7 +89,7 @@ EXIT:0
   resolvedCommit: 2bc45e593e9b8fe53ae926df259c568e174e3a7a
  M README.md
 ?? docs/evidence/remediate-supplychain/
-wrote 51 specialist AgentSpecs, 68 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-supplychain
+wrote 51 specialist AgentSpecs, 68 shared skills, 8 RigBundles, Roster, and Registry views under .lane/trees/remediate-supplychain
 REGEN_EXIT:0
   resolvedCommit: DIRTY-53573f899a4f6f9f89e08fa805cfc1778fc2d740
   [FAIL] executive-and-architecture: resolvedCommit must be 40-hex or SYNTHETIC- (got 'DIRTY-53573f899a4f6f9f89e08fa805cfc1778fc2d740'

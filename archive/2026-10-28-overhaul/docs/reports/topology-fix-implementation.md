@@ -1,7 +1,7 @@
 # Implementation report: topology-fix (stage topology-fix)
 
 - Stage: topology-fix
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/topology-fix`
+- Worktree: `.lane/trees/topology-fix`
   (branch `fix/topology-render-gates`, base `main@939fc9d`)
 - Spec: `openspec/changes/topology-fix/` (proposal.md, specs/topology-render/spec.md,
   design.md, tasks.md)

@@ -5,7 +5,7 @@ Issues: none tracked (hardening; Refs #66 umbrella only if needed).
 
 ## Why
 
-Three P0 defects block a trustworthy fleet: (1) `scripts/seat-sandbox.sh` execs `rig` outside `bwrap` (host-loopback reachability) with no subcommand/flag validation — a seat can exfiltrate secret-store files via `--body-file` or forge `--source` (brief §4.1, reproduced pre-#122); the relay block has since drifted (now `:38`, `os.execvp` at `:47`, `#105 review` shlex handling) so the brief's line numbers are void. (2) `scripts/generate-rigs.py:390` calls `tf.extract(..., filter="data")`, fatal on Python ≤3.11.3, and generation dies without the external `/home/john/Projects/Heretek-Crew` checkout (`:1997`). (3) `docker/Dockerfile` never installs `bubblewrap` while V12 gates on it, and `.github/workflows/docker-release.yml` repeats the `container:` key (`:118` + `:125`).
+Three P0 defects block a trustworthy fleet: (1) `scripts/seat-sandbox.sh` execs `rig` outside `bwrap` (host-loopback reachability) with no subcommand/flag validation — a seat can exfiltrate secret-store files via `--body-file` or forge `--source` (brief §4.1, reproduced pre-#122); the relay block has since drifted (now `:38`, `os.execvp` at `:47`, `#105 review` shlex handling) so the brief's line numbers are void. (2) `scripts/generate-rigs.py:390` calls `tf.extract(..., filter="data")`, fatal on Python ≤3.11.3, and generation dies without the external `Heretek-AI/Heretek-Crew` checkout (`:1997`). (3) `docker/Dockerfile` never installs `bubblewrap` while V12 gates on it, and `.github/workflows/docker-release.yml` repeats the `container:` key (`:118` + `:125`).
 
 ## What Changes
 
