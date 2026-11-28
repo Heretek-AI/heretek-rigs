@@ -1,6 +1,6 @@
 # Drift-guard verification: topology-fix (stage topology-fix)
 
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/topology-fix`
+- Worktree: `.lane/trees/topology-fix`
 - Head: `860de39` (impl `deced5f` + QA evidence). Base: `939fc9d`.
 - Spec: `openspec/changes/topology-fix/` (proposal.md, specs/topology-render/spec.md, design.md, tasks.md).
 - Method: independent adversarial audit. Nothing trusted; everything below re-read/re-run from disk. No source files modified; `git status --short` clean at audit time. Only this report written.

@@ -330,14 +330,14 @@ Per Deliverable §4.2 (*"Unified diffs, pilot-first. Do not touch the other 50 c
  
  def main() -> None:
      repo_root = Path(__file__).resolve().parent.parent
--    default_crew = Path("/home/john/Projects/Heretek-Crew")
+-    default_crew = Path(os.path.expanduser("~/Projects/Heretek-Crew"))
 +    default_crew = (
-+        Path("/home/john/Projects/Heretek-Crew")
-+        if Path("/home/john/Projects/Heretek-Crew").exists()
++        Path(os.path.expanduser("~/Projects/Heretek-Crew"))
++        if Path(os.path.expanduser("~/Projects/Heretek-Crew")).exists()
 +        else (
 +            repo_root / ".scratch/Heretek-Crew"
 +            if (repo_root / ".scratch/Heretek-Crew").exists()
-+            else Path("/home/john/Projects/Heretek-Crew")
++            else Path(os.path.expanduser("~/Projects/Heretek-Crew"))
 +        )
 +    )
      default_vendor = repo_root / ".scratch/vendor"

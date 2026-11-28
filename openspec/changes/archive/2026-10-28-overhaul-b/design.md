@@ -8,7 +8,7 @@ Single worktree `.lane/trees/overhaul-b`, branch `feat/overhaul-b` from clean `m
 
 - Published tarball `/tmp/bump-verify/openrig-cli-0.7.4.tgz` (sha256 `d11dd8a6…`, kept as evidence reference; re-pull from npm if stale): `package/daemon/docs/reference/schemas/run-record.v1.schema.json` hashes `b3c7ac64…` byte-identical to the brief; `package/daemon/assets/plugins/openrig-core/skills/{messaging-the-human,queue-handoff}/SKILL.md` present — use the TARBALL as the verified vendor source (no separate `0c44b23a` clone needed; record the tarball SHA in the ledger update if touched).
 - Current tree: `codex_permissions` zero hits; `run-record.v1.schema.json` absent; `make test` line 38 hardcodes 15 files vs 21 on disk (`test_identity_m1` + 5 older orphans unwired); V19 `:2502` `passes + 1`; canary base `a33f3bb` present in-history but expected list predates the 102-closeout all-51 triple (44 extra roles → RED on clean main).
-- Symlink `.scratch/vendor` from `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.scratch/vendor` (python `os.symlink`, gitignored) if the worktree lacks it — skill sync needs vendor dirs.
+- Symlink `.scratch/vendor` from the main checkout's `.scratch/vendor` (python `os.symlink`, gitignored) if the worktree lacks it — skill sync needs vendor dirs.
 
 ## Milestone order
 

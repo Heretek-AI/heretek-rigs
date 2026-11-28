@@ -1,6 +1,6 @@
 # QA report: topology-fix (commit deced5f)
 
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/topology-fix`
+- Worktree: `.lane/trees/topology-fix`
 - Commit verified: `deced5f feat(topology-fix): merge check-6 loop, full-pin bipartite nodes, accurate trigger docs` (parent `939fc9d`)
 - Scope: `openspec/changes/topology-fix/` (proposal, specs/topology-render/spec.md, design.md, tasks.md T1-T5)
 - Programmer report checked: `docs/reports/topology-fix-implementation.md` -- claims verified independently below (not trusted).

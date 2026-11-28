@@ -1,7 +1,7 @@
 # Rework-cycle-1 drift-guard verification — Wave C provisioning-gate-74 (CodeQL fix, Refs #74)
 
 - Stage/wave id: `provisioning-gate-74` rework-cycle-1 drift-guard (audit only; no code fixed, no code changed by auditor).
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74`
+- Worktree: `.lane/trees/provisioning-gate-74`
 - Branch: `feat/provisioning-gate-74` @ `19fa735` (T3 `ac44602` + fix `941ff77` + QA evidence `19fa735`).
 - Date (UTC): 2026-10-25.
 - Spec read from disk: `openspec/changes/provisioning-gate-74/specs/provisioning-gate/spec.md` (REQ-P1/P2/P3/P4/G1). AGENTS.md read from disk (one-rule + conventions + secrets rules).

@@ -1,6 +1,6 @@
 # Implementation report — wave-57-generate (issue #57, change issue-57-generate-trackers)
 
-- Stage/wave: `wave-57-generate` · Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-57-generate` · Branch: `feat/57-generate-trackers @ b8ec671`
+- Stage/wave: `wave-57-generate` · Worktree: `.lane/trees/wave-57-generate` · Branch: `feat/57-generate-trackers @ b8ec671`
 - Spec read from disk first: `AGENTS.md` (one rule, git conventions, Tracker-proposals discipline row), `openspec/changes/issue-57-generate-trackers/proposal.md`, `design.md` (Q7–Q11 binding), `specs/generate-trackers/spec.md` (REQ-G1..G5), `tasks.md` (G-T1..G-T5). Ground truth `scripts/reconcile.py` + `tests/test_reconcile.py` (28 tests) + `Makefile` line 24 (`generate` = fleet generator) read before any edit.
 - Test-first: `tests/test_generate_trackers.py` written first (red: 22 failures + 1 error, script absent), then G-T1 refactor + emitter built to green. No stubs/TODOs/empty-catch/`|| true` in new code; real markdown-table parsing via the shared model (no regex shortcuts).
 

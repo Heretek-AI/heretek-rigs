@@ -1,7 +1,7 @@
 # Wave 39 Reconcile — implementation report
 
 Stage: `wave-39-reconcile` (change `remediate-39-reconcile`, issue #39).
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-39-reconcile`
+Worktree: `.lane/trees/wave-39-reconcile`
 Branch: `remediate/39-reconcile`.
 
 ## Claims
@@ -26,7 +26,7 @@ Branch: `remediate/39-reconcile`.
 ## Tracker-shape grounding (read-only, mission repo)
 
 Parsed live (never written) from
-`/home/john/Projects/heretek-asset-manager/docs/sprints/`:
+`<heretek-asset-manager>/docs/sprints/`:
 
 - `wave1-dispatch-tracker.md` (converged): `## Slices` table, columns
   `Slice | Owner seat | Output | Slice qitem | Status`; converged cells read

@@ -2,7 +2,7 @@
 
 - Stage/wave id: `wave-45-live-health` (issue #45)
 - Change id: `remediate-45-live-health`
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-45-live-health`
+- Worktree: `.lane/trees/wave-45-live-health`
 - Branch: `remediate/45-live-health` (from `origin/main @ 5a478b5`)
 - Date (UTC): 2026-10-22
 

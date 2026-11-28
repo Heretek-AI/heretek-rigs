@@ -32,9 +32,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  id-token: write
-  attestations: write
 
 concurrency:
   group: docker-release-${{ github.ref }}
@@ -50,6 +47,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - run: pip install --quiet pyyaml "jsonschema>=4.18" referencing
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends bubblewrap && bwrap --version
       - run: ./scripts/verify-rigs.sh --check-only
@@ -63,12 +62,20 @@ jobs:
     name: Build ${{ matrix.target }}
     needs: verify-fleet
     runs-on: ubuntu-24.04
+    # Only this job pushes to ghcr.io and files the build attestation.
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
         target: [slim, full]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
@@ -106,6 +113,9 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    # Pulls the just-published image from ghcr.io with the job token.
+    permissions:
+      packages: read
     strategy:
       fail-fast: true
       matrix:

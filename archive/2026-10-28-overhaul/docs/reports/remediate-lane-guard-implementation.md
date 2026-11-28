@@ -11,7 +11,7 @@ NEW `== V14. No Worktree-Stale Absolute Paths (#67) ==` block in `scripts/verify
 ## Proofs
 - Green baseline (unmodified tree): `./scripts/verify-rigs.sh --check-only` → `SUMMARY: 29 checks passed, 0 failed`, exit 0.
 - Green with guard: `SUMMARY: 30 checks passed, 0 failed`, exit 0 (`[PASS] Worktree-stale paths (#67) green: 153 committed pi-settings.json leaves carry no /.lane/ baked paths`).
-- Red-proof shellPath: temp-planted `/.lane/trees/evil/scripts/seat-sandbox.sh` on `cache-streaming-eng` (temp-edit + `git checkout --` revert, never committed) → exit 1, `29 checks passed, 1 failed`, named V14 gate. The planted value still satisfies V12's `endswith` — the exact gap closed.
+- Red-proof shellPath: temp-planted `.lane/trees/evil/scripts/seat-sandbox.sh` on `cache-streaming-eng` (temp-edit + `git checkout --` revert, never committed) → exit 1, `29 checks passed, 1 failed`, named V14 gate. The planted value still satisfies V12's `endswith` — the exact gap closed.
 - Red-proof packages[]: temp-planted `/.lane/`-bearing `packages[0]` → exit 1, same named gate.
 - Revert: `git status --short` shows only `M scripts/verify-rigs.sh`; verify re-run → 30/0.
 - `make test`: `Ran 257 tests ... OK` across all 11 Makefile suites, exit 0 (untouched).

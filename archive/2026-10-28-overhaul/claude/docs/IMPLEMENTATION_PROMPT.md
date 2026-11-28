@@ -48,14 +48,14 @@ disagree, this file wins. When this file and the installed tool disagree, the to
 
 | What | Path |
 |---|---|
-| This repo (target) | `/home/john/Projects/heretek-rigs` |
-| Heretek-Crew (source of roles) | `/home/john/Projects/Heretek-Crew`, checked out at commit `5ffb1fc` |
-| Scratch (git-ignored) | `/home/john/Projects/heretek-rigs/.scratch/` |
-| Pinned skill clones | `/home/john/Projects/heretek-rigs/.scratch/vendor/<owner>_<repo>` |
+| This repo (target) | `Heretek-AI/heretek-rigs` |
+| Heretek-Crew (source of roles) | `Heretek-AI/Heretek-Crew`, checked out at commit `5ffb1fc` |
+| Scratch (git-ignored) | `.scratch/` |
+| Pinned skill clones | `.scratch/vendor/<owner>_<repo>` |
 | Tools prefix (`$HERETEK_TOOLS`) | `$HOME/.local/share/heretek-rigs/tools` |
 | Secrets (`$HERETEK_SECRETS`) | `$HOME/.config/heretek-rigs/secrets` (dir 0700, files 0600) |
 | openrig home (`$OPENRIG_HOME`) | `$HOME/.openrig` (openrig default) |
-| Fleet workspace (the repo the seats work on) | `$HERETEK_WORKSPACE`, default `/home/john/Projects/heretek-workspace` (a git repo) |
+| Fleet workspace (the repo the seats work on) | `$HERETEK_WORKSPACE`, default `<heretek-workspace>` (a git repo) |
 
 Work on a new branch: `git checkout -b feat/fleet-build` (from the branch that carries this file).
 
@@ -90,14 +90,14 @@ pass `--ignore-scripts` for that install.
 ### 3.3 Reference clones (pinned; the generator refuses any other commit)
 
 ```bash
-cd /home/john/Projects/heretek-rigs && mkdir -p .scratch/vendor && cd .scratch/vendor
+cd "$(git rev-parse --show-toplevel)" && mkdir -p .scratch/vendor && cd .scratch/vendor
 clone() { git clone -q "https://github.com/$1" "$2" && git -C "$2" checkout -q "$3" && echo "$2 $(git -C "$2" rev-parse --short=7 HEAD)"; }
 clone obra/superpowers           obra_superpowers          bb92a77
 clone trailofbits/skills         trailofbits_skills        5c99c03
 clone getsentry/skills           getsentry_skills          f57ada2
 clone anthropics/skills          anthropics_skills         dbd4588
 clone vercel-labs/agent-skills   vercel-labs_agent-skills  063bee9
-git -C /home/john/Projects/Heretek-Crew rev-parse --short=7 HEAD   # must print 5ffb1fc
+git -C Heretek-AI/Heretek-Crew rev-parse --short=7 HEAD   # must print 5ffb1fc
 ```
 
 If `git checkout <sha>` fails because the clone is shallow or the commit is unknown, stop and report (do not pick
@@ -340,7 +340,7 @@ Create `docs/NOTES.md` with a heading `# NOTES` and one entry recording the outp
 - `rig --version` prints `0.6.11 (379f0a0d)`; `pi --version` prints `1.3.0`.
 - `ls "$HERETEK_TOOLS/pi-packages/node_modules/@gotgenes/pi-permission-system/package.json"` exists and
   `jq -r .version` on it prints `41.0.0`.
-- Each clone prints its pinned SHA; `git -C /home/john/Projects/Heretek-Crew rev-parse --short=7 HEAD` prints `5ffb1fc`.
+- Each clone prints its pinned SHA; `git -C Heretek-AI/Heretek-Crew rev-parse --short=7 HEAD` prints `5ffb1fc`.
 - `ls "$OPENRIG_CORE" | wc -l` prints `19`.
 
 ### M1: Re-run the gate spike yourself
@@ -1012,7 +1012,7 @@ console.log(`wrote ${writes.size} entries: ${Object.keys(fleet.roles).length} ro
 ```
 
 ```bash
-node scripts/gen-specs.mjs --crew /home/john/Projects/Heretek-Crew --vendor .scratch/vendor --openrig-core "$OPENRIG_CORE"
+node scripts/gen-specs.mjs --crew Heretek-AI/Heretek-Crew --vendor .scratch/vendor --openrig-core "$OPENRIG_CORE"
 ```
 
 **Acceptance:**

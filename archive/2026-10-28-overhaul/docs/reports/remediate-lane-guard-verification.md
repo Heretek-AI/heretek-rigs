@@ -1,7 +1,7 @@
 # Verification report — remediate-lane-guard (#67 worktree-stale baked-path guard, Wave 5 micro-stage)
 
 Stage: remediate-lane-guard · Branch: `remediate/audit-66-lane-guard` · HEADs: `616b2df` (implementation) + `6070dbc` (QA evidence)
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-lane-guard`
+Worktree: `.lane/trees/remediate-lane-guard`
 Audit date: 2026-10-24 UTC · Auditor: drift-guard (independent re-run, no code touched)
 Unity binding: none.
 
@@ -26,7 +26,7 @@ Unity binding: none.
 
 ## 4. Own plant-and-revert sabotage (different seat AND different key than QA)
 
-- QA used `cache-streaming-eng` / `shellPath`. Mine: `exec-director` (`rigs/executive-and-architecture/agents/exec-director/runtime/pi-settings.json`) / `packages[0]` → `/.lane/trees/evil/pi-packages/...` (temp edit, never committed).
+- QA used `cache-streaming-eng` / `shellPath`. Mine: `exec-director` (`rigs/executive-and-architecture/agents/exec-director/runtime/pi-settings.json`) / `packages[0]` → `.lane/trees/evil/pi-packages/...` (temp edit, never committed).
 - Result: RC=1, `[FAIL] V14/#67: seat exec-director: ... packages[0] holds worktree-stale absolute path '...' (#67 worktree-stale absolute path — re-bake on a canonical checkout)`. SUMMARY `28 passed, 3 failed` (2 extra FAILs are the expected collateral bundle-integrity/digest gates — any generated-leaf edit trips them, as QA also recorded). **NON-VACUOUS**: gate turns RED with a seat/file/key-specific message.
 - Revert: `git checkout -- <file>` → `git status --short` empty; canonical `@TOOLS@/...` value byte-restored; V14 re-check over the exact block logic: 153 leaves scanned, 0 stale → GREEN.
 

@@ -1,7 +1,7 @@
 # QA report — remediate-lane-guard (#67 worktree-stale baked-path guard, Wave 5 micro-stage)
 
 Stage: remediate-lane-guard · Branch: `remediate/audit-66-lane-guard` · HEAD: `616b2df` on base `2b103db`
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-lane-guard`
+Worktree: `.lane/trees/remediate-lane-guard`
 QA date: 2026-10-24 UTC · Verdict: **PASS (with one environmental caveat, section 6 — out-of-stage)**
 Implementation report: `docs/reports/remediate-lane-guard-implementation.md` (read in full; all its claims independently re-verified below)
 Unity binding: none.
@@ -13,7 +13,7 @@ Unity binding: none.
 | 1 | Full verify, green baseline | `./scripts/verify-rigs.sh --check-only` | 30/0, exit 0 | `SUMMARY: 30 checks passed, 0 failed`, exit 0, `[PASS] Worktree-stale paths (#67) green: 153 committed pi-settings.json leaves carry no /.lane/ baked paths` | PASS |
 | 2 | V14 label + placement | `grep -n` / `sed -n '1940,1990p'` on `scripts/verify-rigs.sh` | `== V14 ==` after V13 `ok()`, before `SUMMARY`; V13 label untouched | V14 block at :1954, after V13 `ok()` (:1951-1952), before `SUMMARY` (:1986); V1-V13 headers/blocks unrenamed | PASS |
 | 3 | V1-V13 untouched | `git diff main...HEAD -- scripts/verify-rigs.sh` | only additions | 32 insertions, 0 deletions; hunk is a single pure-addition block (verified diff head) | PASS |
-| 4 | Red-proof (sabotage) | temp-plant `/.lane/trees/evil/scripts/seat-sandbox.sh` as `cache-streaming-eng` shellPath, verify, `git checkout --` revert | exit 1 with named V14 gate; V12 endswith still passes planted value; clean revert; green after | exit 1; `[FAIL] V14/#67: seat cache-streaming-eng: ... shellPath holds worktree-stale absolute path ...` fired; `endswith("scripts/seat-sandbox.sh")` is True (gap proven real); revert gives clean `git status`, canonical value restored, V14 PASS again | PASS — NON-VACUOUS |
+| 4 | Red-proof (sabotage) | temp-plant `.lane/trees/evil/scripts/seat-sandbox.sh` as `cache-streaming-eng` shellPath, verify, `git checkout --` revert | exit 1 with named V14 gate; V12 endswith still passes planted value; clean revert; green after | exit 1; `[FAIL] V14/#67: seat cache-streaming-eng: ... shellPath holds worktree-stale absolute path ...` fired; `endswith("scripts/seat-sandbox.sh")` is True (gap proven real); revert gives clean `git status`, canonical value restored, V14 PASS again | PASS — NON-VACUOUS |
 | 5 | `make test` | `make test` | 257 OK, exit 0 | `Ran 257 tests in 52.849s` / `OK`, exit 0, 11 suites | PASS |
 | 6 | No regen needed | `git status`, `git log main..HEAD`, `git diff main...HEAD --stat` + scope grep | 1 commit; only guard + NOTES + report; no specs/rigs/rosters/registry/fleet | single commit `616b2df`; 3 files +69/-0; scope grep for specs/rigs/rosters/registry/fleet paths: no matches | PASS |
 | 7 | NOTES entry | `grep -n -A30 lane-guard docs/NOTES.md` | catch + fix + V12 gap + guard + commands | `remediate-lane-guard` section (11 lines) covers all five | PASS |

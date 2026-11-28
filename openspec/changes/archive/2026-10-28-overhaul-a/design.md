@@ -8,7 +8,7 @@ Single worktree `.lane/trees/overhaul-a`, branch `feat/overhaul-a` from clean `m
 
 - Sandbox relay: `if` at `:38`, `os.execvp("rig", argv)` at `:47`. Brief's "lines 30–42" are VOID — re-derive bounds from the current `#105 review` shlex block. `bwrap --unshare-net` still isolates host loopback, so the relay-before-jail shape stays.
 - Tar filter: `tf.extract(_m, path=tmp, filter="data")` at `generate-rigs.py:390` — live. Host python version decides which branch the guard takes (record it in M0).
-- Crew default: `Path("/home/john/Projects/Heretek-Crew")` at `:1997`; `--crew-source` flag at `:2006`; `build_charter` reads `crew_dir / roles / rid / AGENTS.md` at `:656` with `die()` at `:658`.
+- Crew default: `Path(os.path.expanduser("~/Projects/Heretek-Crew"))` at `:1997`; `--crew-source` flag at `:2006`; `build_charter` reads `crew_dir / roles / rid / AGENTS.md` at `:656` with `die()` at `:658`.
 - Docker: apt-install lines at `docker/Dockerfile:24` (base) and `:93`; `bubblewrap` absent from both — confirmed by grep.
 - Workflow: `container:` twice (`:118`, `:125`); guard-profiles block `:57–65` (brief's `:56–61` unclosed-`if` description is stale — re-derive).
 - Suites: 21 `tests/test_*.py`; `Makefile:38` still hardcodes 15 files (6 unwired — M5/Wave-B scope, not here; do not touch the Makefile test target in this wave).

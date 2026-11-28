@@ -1,5 +1,5 @@
 # remediate-sandbox red-proofs log (Wave 2 QA, 2026-10-24)
-# Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-sandbox
+# Worktree: .lane/trees/remediate-sandbox
 # Every sabotage is a temporary tracked-file edit reverted with `git checkout -- <file>`,
 # or a scratch-copy edit outside the repo. git status must be clean afterwards.
 # Baseline (unmodified tree): all green — see docs/reports/remediate-sandbox-qa.md

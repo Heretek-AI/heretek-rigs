@@ -2,7 +2,7 @@
 
 - Stage id: provisioning-gate-74 (Wave C #74 provisioning gate, T1 implement only)
 - Branch: feat/provisioning-gate-74
-- Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74
+- Worktree: .lane/trees/provisioning-gate-74
 - Date: 2026-10-25
 
 ## Deliverables (REQ-P1/P2/P3/P4/G1)

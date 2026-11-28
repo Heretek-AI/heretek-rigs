@@ -18,7 +18,7 @@ as missions, delivered as verified output, no human hands in the loop.)
 
 ## 2. Starting state (verified 2026-10-23, re-verify everything yourself)
 
-- Repo: `/home/john/Projects/heretek-rig-workspace/heretek-rigs`, `main` @
+- Repo: `Heretek-AI/heretek-rigs`, `main` @
   `70c1edc` (merge PR #64). Tree clean.
 - Fleet: `heretek-omni-fleet`, 51/51 running, 0 need attention, daemon port
   7433 (`rig daemon start --no-kernel` if dead; `rig up heretek-omni-fleet`

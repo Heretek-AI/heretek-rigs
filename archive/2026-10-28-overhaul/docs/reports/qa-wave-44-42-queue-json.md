@@ -2,7 +2,7 @@
 
 Stage: wave-44-42-queue-json · Commit under test: 9a8c272
 (`feat(44-42-queue-json): mandate --json/--verify queue discipline, fail-closed create wrapper, shared upstream issue`)
-Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-44-42-queue-json
+Worktree: .lane/trees/wave-44-42-queue-json
 Verdict: **QA-CLEAN** — no blocking findings. No commits made; sabotage-only edits, all restored.
 
 Contract tested (BOTH packages, every numbered requirement):

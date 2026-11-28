@@ -1,7 +1,7 @@
 # QA verdict: wave-45-live-health — QA-CLEAN
 
 - Stage/wave id: `wave-45-live-health` | Change id: `remediate-45-live-health`
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-45-live-health`
+- Worktree: `.lane/trees/wave-45-live-health`
 - Implementation commit under test: `761b1ac`
 - Verifier date (UTC): 2026-10-22
 - Evidence: `docs/evidence/wave-45-live-health/red-proofs.log` (this worktree)

@@ -5,7 +5,7 @@
 
 ## M1 — Toolchain / vendor clones — BLOCKED
 - Toolchain/vendor clones BLOCKED: shell `permission.rejected`.
-- External paths `/home/john/Projects/Heretek-Crew` and `/home/john/Projects/openrig-workspace/...` `permission.rejected`.
+- External paths `Heretek-AI/Heretek-Crew` and `Heretek-AI/openrig/...` `permission.rejected`.
 - Cannot run `node` / `rig` / `pi` / `uv`.
 - Cannot run `git log`.
 - Exact blocker error verbatim: `permission.rejected`.
@@ -18,8 +18,8 @@
 - `policies`, `mock-openai.mjs`, `gate-run.sh`, `render-seat.py`, `seed-rig.py`, `bootstrap-pi-seats.sh`, `test_render_seat.py`, `generate-rigs.py`, `gate-role.sh`, `verify-rigs.sh`, `Makefile` created verbatim from `PROMPT_SPOONFEEDER_OPENCODE_IMPLEMENTATION.md` via file tools only.
 
 ## M4 — Schemas / sidecars — MISSING (copy source blocked)
-- `schemas/*.v1.schema.json` MISSING (needs `/home/john/Projects/openrig-workspace/openrig/docs/reference/schemas/` copy, blocked).
-- `docker-compose.sidecars.yml` MISSING (needs `/home/john/Projects/Heretek-Crew/docker-compose.sidecars.yml` copy, blocked).
+- `schemas/*.v1.schema.json` MISSING (needs `Heretek-AI/openrig/docs/reference/schemas/` copy, blocked).
+- `docker-compose.sidecars.yml` MISSING (needs `Heretek-AI/Heretek-Crew/docker-compose.sidecars.yml` copy, blocked).
 - Blocker: external-path read `permission.rejected`.
 
 ## M5 — Generation — NOT generated (needs shell + pins)
@@ -36,7 +36,7 @@
 ## 2026-10-19 — Remediation pass (file-tool-only; shell still blocked)
 - `default.shell` probe (`pwd; python3 --version; ...`) → `{"type":"permission.rejected",...}`. No commands executed.
 - `.env.example` write → `Permission denied: edit` (policy blocks `.env*`; M2 blocker persists).
-- External read `/home/john/Projects/Heretek-Crew/docker-compose.sidecars.yml` → `permission.rejected` (M4 blocker persists).
+- External read `Heretek-AI/Heretek-Crew/docker-compose.sidecars.yml` → `permission.rejected` (M4 blocker persists).
 - Applied fail-closed source fixes (see `REMEDIATION_LOG.md`): 11-guard `path_write` in `render-seat.py` + verifier ordering, 7th file `pi-permission-config.json` in `generate-rigs.py`, lifecycle/`hooks` checks, `--output` reject, secret-shape allowlist + fleet scan, 8-key proxy + pin/`:ro` + network isolation, evaluator `IGNORECASE` + fence-strip + 3 extra self-test vectors, audit-prompt baseUrl/recipe/claim corrections, `gate-role.sh` `docs/AGENTS.md` + `--output` probes.
 - Created `docker-compose.sidecars.yml` baseline (loopback, pinned, GET-only proxy) and 6 `schemas/*.v1.schema.json` baselines matching generator shapes; originals still need vendoring from blocked checkouts.
 - Generation + verification STILL REQUIRE shell host:
@@ -44,7 +44,7 @@
 
 ## 2026-10-19 — Remediation pass per PROMPT_FLEET_AUDIT_REMEDIATION.md (file-tool-only)
 - `default.shell` probe (`pwd; git rev-parse --show-toplevel; ls`) → `{"type":"permission.rejected","message":"This non-interactive run cannot ask the user for permission..."}` (1 attempt, no retries).
-- External reads `/home/john/Projects/Heretek-Crew`, `/home/john/Projects/openrig-workspace/openrig` → `permission.rejected` (M4/M5 blockers persist).
+- External reads `Heretek-AI/Heretek-Crew`, `Heretek-AI/openrig` → `permission.rejected` (M4/M5 blockers persist).
 - `python3 scripts/generate-rigs.py`, `./scripts/verify-rigs.sh --check-only`, `./scripts/bootstrap-pi-seats.sh --all --dry-run`, `python3 ./scripts/audit_loop.py --self-test` → NOT RUN (same blocker). Second-run idempotency UNTESTABLE.
 - Fail-closed verifier hardening applied (see `REMEDIATION_LOG.md` 2026-10-19 entry): `rig.yaml` reserved/secret-name scan (HR-4.4), per-seat `mcp["*"]:deny` + bound-server-only assert (HR-5.5), `Makefile` guard-profiles coverage (HR-7.3), 8-deliverable placeholder scan (HR-8.4). No check weakened; 18× `builtin:locked`, `*..*` deny-last, triple-deny, `!cat` templates, loopback/pinned sidecars preserved.
 - P0 generation findings STILL OPEN (blocked here); shell host must run gate until green, then `scripts/audit_loop.py` spawns next triad audit.
@@ -294,7 +294,7 @@
 ### Baseline (pre-change, worktree remediate/audit-66-p0-p1-supplychain @ 27876bd)
 - `./scripts/verify-rigs.sh --check-only` → `SUMMARY: 28 checks passed, 0 failed.` (exit 0)
 - `make test` → 248 tests OK expected (10 suites; will confirm with run)
-- `.scratch/vendor` symlinked → `/home/john/Projects/heretek-rigs/.lane/trees/remediate-supplychain/.scratch/vendor` absent in worktree; created symlink to main checkout's `.scratch/vendor` (7 pinned clones, git-ignored, same as Wave-2 setup). All clones clean, SHAs match pins (obra bb92a77, tob 5c99c03, sentry f57ada2, anthropic dbd4588, vercel 063bee9, supabase c9be0e9, prisma ba3f9d7); Heretek-Crew @ 0b41346 (allowed alt); openrig-core resolves via `npm root -g` @openrig/cli.
+- `.scratch/vendor` symlinked → `.lane/trees/remediate-supplychain/.scratch/vendor` absent in worktree; created symlink to main checkout's `.scratch/vendor` (7 pinned clones, git-ignored, same as Wave-2 setup). All clones clean, SHAs match pins (obra bb92a77, tob 5c99c03, sentry f57ada2, anthropic dbd4588, vercel 063bee9, supabase c9be0e9, prisma ba3f9d7); Heretek-Crew @ 0b41346 (allowed alt); openrig-core resolves via `npm root -g` @openrig/cli.
 - `git archive <sha> <path>` verified working on a vendor clone (obra_superpowers bb92a77 skills/systematic-debugging lists SKILL.md + companions with `skills/` prefix → extractor must relocate `<tmp>/<relpath>` to dst, not blind-strip).
 
 ### Image digest resolutions (all resolved on-host 2026-10-24, NEVER from memory)
@@ -399,12 +399,12 @@
 
 ### remediate-lane-guard (#67 worktree-stale baked-path guard — Wave 5 micro-stage)
 - HEAD confirmed pre-work: `git log --oneline -1` → `2b103db chore(remediate-66): re-bake generated leaves on canonical checkout`.
-- The catch (verified, not trusted from summary): post-Wave-4 merge check found generated leaves baked an absolute `shellPath` into the Wave-4 worktree dir (`.lane/trees/remediate-supplychain/scripts/seat-sandbox.sh`), confirmed via `git show` of the pre-fix blob. Re-baked on the canonical checkout in 2b103db; this tree's committed leaves all carry `/home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/seat-sandbox.sh` (no `/.lane/` — confirmed by the new gate scanning 153 leaves green).
+- The catch (verified, not trusted from summary): post-Wave-4 merge check found generated leaves baked an absolute `shellPath` into the Wave-4 worktree dir (`.lane/trees/remediate-supplychain/scripts/seat-sandbox.sh`), confirmed via `git show` of the pre-fix blob. Re-baked on the canonical checkout in 2b103db; this tree's committed leaves all carry `Heretek-AI/heretek-rigs/scripts/seat-sandbox.sh` (no `/.lane/` — confirmed by the new gate scanning 153 leaves green).
 - Root cause: `render-seat.py` emits `shellPath` as `str(Path(__file__).resolve().parent / "seat-sandbox.sh")` — correct per checkout, checkout-dependent. V12 (`verify-rigs.sh:1679-1683`) only asserts `endswith("scripts/seat-sandbox.sh")`, so a worktree-stale absolute path PASSES while pi fails closed ("Custom shell path not found") at seat startup. Gotcha 5 (M3 tool-existence gate) therefore covers the source file but not the baked VALUE.
 - Guard location: NEW `== V14 ==` block in `scripts/verify-rigs.sh` (after V13 `ok`, before SUMMARY). V13 label was already taken by the supply-chain wave, so V14 was used; V1–V13 lines untouched (`git diff` = 32 insertions, 0 deletions). For every committed `specs/agents/*/*/runtime/pi-settings.json` + `rigs/*/agents/*/runtime/pi-settings.json`, FAIL if `shellPath` or any `packages[]` value contains `/.lane/`; message names seat + file + key + offending value + `#67 worktree-stale absolute path`.
 - Green baseline (unmodified tree): `./scripts/verify-rigs.sh --check-only` → `SUMMARY: 29 checks passed, 0 failed`, exit 0.
 - Green after guard: `SUMMARY: 30 checks passed, 0 failed`, exit 0 (`[PASS] Worktree-stale paths (#67) green: 153 committed pi-settings.json leaves carry no /.lane/ baked paths`).
-- Red-proof 1 (shellPath sabotage, temp-edit + `git checkout --` revert, never committed): planted `/.lane/trees/evil/scripts/seat-sandbox.sh` as `cache-streaming-eng` shellPath → `SUMMARY: 29 checks passed, 1 failed`, exit 1 with `[FAIL] V14/#67: seat cache-streaming-eng: ... shellPath holds worktree-stale absolute path ... (#67 worktree-stale absolute path — re-bake on a canonical checkout)`. Note the planted value still ends with `scripts/seat-sandbox.sh`, i.e. V12 passed it — the exact gap this guard closes.
+- Red-proof 1 (shellPath sabotage, temp-edit + `git checkout --` revert, never committed): planted `.lane/trees/evil/scripts/seat-sandbox.sh` as `cache-streaming-eng` shellPath → `SUMMARY: 29 checks passed, 1 failed`, exit 1 with `[FAIL] V14/#67: seat cache-streaming-eng: ... shellPath holds worktree-stale absolute path ... (#67 worktree-stale absolute path — re-bake on a canonical checkout)`. Note the planted value still ends with `scripts/seat-sandbox.sh`, i.e. V12 passed it — the exact gap this guard closes.
 - Red-proof 2 (packages[] sabotage, same temp-edit/revert discipline): planted `/home/x/.lane/trees/evil/...` as `packages[0]` → same exit-1 named gate on `packages[0]`.
 - Revert verified: `git status --short` shows only `M scripts/verify-rigs.sh`; re-ran verify → 30/0.
 - `make test` (untouched, proven): `Ran 257 tests ... OK`, exit 0; Makefile `test:` runs 11 suites.

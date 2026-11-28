@@ -1,7 +1,7 @@
 # Drift-guard verification — Wave C provisioning-gate-74 rework-cycle-2 (stage provisioning-gate-74)
 
 - Stage/wave id: provisioning-gate-74 rework-cycle-2 drift-guard
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74`
+- Worktree: `.lane/trees/provisioning-gate-74`
   (branch `feat/provisioning-gate-74`, HEAD `71e8bf9` = fix `3615011` + QA evidence `71e8bf9`
   on top of rework-cycle-1 `2ececce`)
 --date (UTC): 2026-10-25. Unity binding: N/A.

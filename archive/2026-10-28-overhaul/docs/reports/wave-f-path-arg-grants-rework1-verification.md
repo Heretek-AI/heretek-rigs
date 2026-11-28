@@ -1,6 +1,6 @@
 # Verification addendum: wave-f-path-arg-grants rework 1 (rework cycles used: 1 of 3)
 
-Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/path-arg-grants-91`
+Worktree: `.lane/trees/path-arg-grants-91`
 Branch: `feat/path-arg-grants-91` @ `b6be829` (S6-completion commit on top of `5f4a530`).
 Prior report: `docs/reports/wave-f-path-arg-grants-verification.md` (VERDICT: FAIL, single finding: truncated S6 entry) — still present, untracked, untouched.
 Scope of this re-audit: verify the S6 entry is now complete, spot re-run acceptance, confirm no other changes since last audit. No code fix by auditor.

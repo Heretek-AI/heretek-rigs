@@ -115,7 +115,7 @@
 ## T5 LIVE-MISSION RE-RUN (read-only, this QA)
 - Cmd: python3 LINT --allowlist ALLOW package.json apps/web/package.json tests/package.json
   e2e/package.json apps/web/tsconfig.json e2e/tsconfig.json .github/workflows/ci.yml
-  (cwd /home/john/Projects/heretek-asset-manager).
+  (cwd <heretek-asset-manager>).
 - Out: "manifest-closure: 42 entry point(s) checked; zero undeclared." Exit 0.
   Reproduces implementer's "42 entry point(s)" claim EXACTLY.
 - Mission untouched: `git status --short` before/after diff EMPTY; still zero commits

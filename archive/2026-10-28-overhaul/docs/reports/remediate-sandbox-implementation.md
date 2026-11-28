@@ -2,7 +2,7 @@
 
 - Stage id: remediate-sandbox (Wave 2 of audit #66 remediation)
 - Branch: remediate/audit-66-p0-p1-sandbox
-- Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/remediate-sandbox
+- Worktree: .lane/trees/remediate-sandbox
 - Spec: docs/REMEDIATION_IMPLEMENTATION_PROMPT.md (M4, M5 + Verified facts F1, F2, F3, F7, F8, F9, Target layout, Gotchas 1–5, 8)
 - Prior state (Wave 1): 28 checks, 10 suites, bwrap 0.13.1 (docs/NOTES.md #66 M0–M3)
 

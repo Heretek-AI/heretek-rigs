@@ -1,6 +1,6 @@
 # Red-proof log: wave-45-live-health (stage verifier, 2026-10-22 UTC)
 
-Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-45-live-health
+Worktree: .lane/trees/wave-45-live-health
 Commit under test: 761b1ac (`feat(45-live-health): warn-first live-fleet health gate alongside static 22`)
 Skill protocol: red-proof-sabotage, all 7 steps per check (identify, minimal defect,
 inject, run expecting RED/non-zero, restore via `git checkout --`, verify clean status, log).
@@ -135,7 +135,7 @@ The single tracked-file mutation (SAB-8) was reverted with `git checkout --` and
 
 # Re-verification section: review-driven fixes (d1db5e4 + 5724316), 2026-10-22 UTC
 
-Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/wave-45-live-health
+Worktree: .lane/trees/wave-45-live-health
 Commits under test: d1db5e4 (`fix(45-live-health): address PR review - truncation guard,
 pickup semantics, ps allowlist, vacuous audits`) + 5724316 (`docs(45-live-health): fix
 stale test-name and audit-note after pickup-semantics change`), on top of 761b1ac.

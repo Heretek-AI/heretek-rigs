@@ -11,21 +11,21 @@
 ## 2. Sabotage injection (shellPath — the exact reported gap)
 - Target assertion: V14 fails any committed pi-settings.json whose `shellPath`/`packages[]` contains `/.lane/`.
 - Target file (committed, tracked): `rigs/cloud-sre-and-data-platform/agents/cache-streaming-eng/runtime/pi-settings.json`
-- Original value: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/seat-sandbox.sh` (canonical, no /.lane/)
-- Injected defect (temp edit, uncommitted): `shellPath` → `/.lane/trees/evil/scripts/seat-sandbox.sh`
+- Original value: `Heretek-AI/heretek-rigs/scripts/seat-sandbox.sh` (canonical, no /.lane/)
+- Injected defect (temp edit, uncommitted): `shellPath` → `.lane/trees/evil/scripts/seat-sandbox.sh`
 - Gap proof (V12 alone would pass it): `planted.endswith("scripts/seat-sandbox.sh")` → True. V12's endswith assert at :1679-1683 cannot see the staleness; pi would fail closed at seat startup. Gap is real, and V14 is the closure.
 - `git status --short` during sabotage: `M rigs/.../cache-streaming-eng/runtime/pi-settings.json` (only that file).
 
 ## 3. RED execution
 - Command: `./scripts/verify-rigs.sh --check-only`
 - Result: exit 1. Named gate fired:
-  `[FAIL] V14/#67: seat cache-streaming-eng: rigs/cloud-sre-and-data-platform/agents/cache-streaming-eng/runtime/pi-settings.json shellPath holds worktree-stale absolute path '/.lane/trees/evil/scripts/seat-sandbox.sh' (#67 worktree-stale absolute path — re-bake on a canonical checkout)`
+  `[FAIL] V14/#67: seat cache-streaming-eng: rigs/cloud-sre-and-data-platform/agents/cache-streaming-eng/runtime/pi-settings.json shellPath holds worktree-stale absolute path '.lane/trees/evil/scripts/seat-sandbox.sh' (#67 worktree-stale absolute path — re-bake on a canonical checkout)`
 - SUMMARY during sabotage: `28 checks passed, 3 failed` — the 2 extra FAILs are EXPECTED collateral: editing a generated leaf breaks the V13-adjacent bundle.yaml integrity + packageDigest gates (integrity.files mismatch). They prove nothing about V14 either way; the V14 line above is the red-proof. No vacuous check: V14 is NOT green-by-default.
 - Verdict on check quality: NON-VACUOUS (turns RED on violation with a seat/file/key-specific message).
 
 ## 4. Clean rollback + restore proof
 - Revert: `git checkout -- rigs/cloud-sre-and-data-platform/agents/cache-streaming-eng/runtime/pi-settings.json`
-- `git status --short` → empty (clean). Content re-verified: shellPath back to canonical `/home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/seat-sandbox.sh`.
+- `git status --short` → empty (clean). Content re-verified: shellPath back to canonical `Heretek-AI/heretek-rigs/scripts/seat-sandbox.sh`.
 - Post-revert V14 re-run: `[PASS] Worktree-stale paths (#67) green: 153 committed ...` — V14 green again (full-suite SUMMARY at that hour affected by §5 environmental caveat; V14 line itself PASS in every post-revert run).
 
 ## 5. Environmental caveat (out-of-stage, recorded honestly)

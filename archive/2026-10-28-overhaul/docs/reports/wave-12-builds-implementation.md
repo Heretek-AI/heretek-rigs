@@ -148,7 +148,7 @@ and the live `@heretek-omni-fleet`).
   (the 7 `make test` files) → **125 tests OK** (exit 0).
 - `python3 ./scripts/audit_loop.py --self-test` → **SELF-TEST PASSED** (exit 0).
 - `HERETEK_RIGS_ALLOW_DIRTY=1 python3 ./scripts/generate-rigs.py --vendor-dir
-  /home/john/Projects/heretek-rig-workspace/heretek-rigs/.scratch/vendor`
+  .scratch/vendor`
   → success ("wrote 51 specialist AgentSpecs, 68 shared skills, 8 RigBundles…").
   Plain `generate-rigs.py` refuses on the intended tracked dirt by design;
   `--vendor-dir` points at the main checkout's pinned clones read-only

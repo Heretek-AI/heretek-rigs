@@ -1,7 +1,7 @@
 # T2 QA evidence — Wave C provisioning-gate-74 (issue #74, gate-only)
 
 - Stage: `provisioning-gate-74` (T2 red-proofs only; drift-guard follows in T3)
-- Worktree: `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74`
+- Worktree: `.lane/trees/provisioning-gate-74`
   (branch `feat/provisioning-gate-74`, T1 commit `493cb98`)
 - Date (UTC): 2026-10-25
 - Matrix ref: `docs/74-PROVISIONING-MATRIX.md` (20 command-bearing servers +
@@ -103,7 +103,7 @@ Refs #74 (never Closes #74; issue stays OPEN per spec REQ-G1).
   of the substituted absolute artifact (`_art74`) derived from secrets/tools
   dirs. No prod/test logic change beyond the logged token.
 - Date (UTC): 2026-10-25. Worktree:
-  `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74`
+  `.lane/trees/provisioning-gate-74`
   (branch `feat/provisioning-gate-74` @ `941ff77`). Unity binding: N/A.
 
 ### 7a. Baseline acceptance (unmodified tree @ 941ff77)
@@ -194,7 +194,7 @@ Refs #74 (never Closes #74; issue stays OPEN per spec REQ-G1).
   one-line `design.md` path-exists → which-for-all wording edit, verified
   below and committed with this evidence.
 - Date (UTC): 2026-10-25. Worktree:
-  `/home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/provisioning-gate-74`
+  `.lane/trees/provisioning-gate-74`
   (branch `feat/provisioning-gate-74` @ `3615011` + the design.md one-liner).
   Unity binding: N/A.
 

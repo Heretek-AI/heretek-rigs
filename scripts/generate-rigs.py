@@ -730,7 +730,9 @@ def resolve_default_openrig_core(repo_root: Path) -> Path:
         repo_root.parent.parent
         / "openrig-workspace/openrig/packages/daemon/assets/plugins/openrig-core/skills",
         Path(
-            "/home/john/Projects/openrig-workspace/openrig/packages/daemon/assets/plugins/openrig-core/skills"
+            os.path.expanduser(
+                "~/Projects/openrig-workspace/openrig/packages/daemon/assets/plugins/openrig-core/skills"
+            )
         ),
     ]
     try:
@@ -2192,7 +2194,7 @@ See `SETUP.md`. Seed seats with `python3 scripts/seed-rig.py rigs/{rig_slug}/rig
 
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
-    default_crew = Path("/home/john/Projects/Heretek-Crew")
+    default_crew = Path(os.path.expanduser("~/Projects/Heretek-Crew"))
     default_vendor = repo_root / ".scratch/vendor"
     default_core = resolve_default_openrig_core(repo_root)
 

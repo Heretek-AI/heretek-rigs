@@ -1,8 +1,8 @@
 # Prompt Enhancement Pass — `Heretek-AI/heretek-rigs`
 
 > **Target Fleet**: 51 specialist seats across 8 OpenRig bundles (`@openrig/cli@0.6.11`), running `opencode-go/muse-spark-1.3-contributor:high` on Pi Coding Agent (`@earendil-works/pi-coding-agent@1.3.0`) under fail-closed `@gotgenes/pi-permission-system@41.0.0` enforcement.
-> **Canonical Sources**: [`scripts/generate-rigs.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py), [`scripts/render-seat.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/render-seat.py), [`fleet/fleet.yaml`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/fleet/fleet.yaml).
-> **Pilot Seat**: `exec-director` ([`specs/agents/executive/exec-director/guidance/role.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/executive/exec-director/guidance/role.md), [`specs/agents/executive/exec-director/startup/context.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/executive/exec-director/startup/context.md), [`specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md)).
+> **Canonical Sources**: [`scripts/generate-rigs.py`](scripts/generate-rigs.py), [`scripts/render-seat.py`](scripts/render-seat.py), [`fleet/fleet.yaml`](fleet/fleet.yaml).
+> **Pilot Seat**: `exec-director` ([`specs/agents/executive/exec-director/guidance/role.md`](specs/agents/executive/exec-director/guidance/role.md), [`specs/agents/executive/exec-director/startup/context.md`](specs/agents/executive/exec-director/startup/context.md), [`specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md`](specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md)).
 
 ---
 
@@ -101,7 +101,7 @@ While commit `827c2e8` landed initial Layer 1–2 rules in `build_charter()`, `C
 
 ### 3.1 Pilot Review: `exec-director` (`guidance/role.md`, `startup/context.md`, and `skills/executive-okr-decomposition/SKILL.md`)
 
-Reviewing [`specs/agents/executive/exec-director/guidance/role.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/executive/exec-director/guidance/role.md) and [`specs/agents/executive/exec-director/startup/context.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/executive/exec-director/startup/context.md) against the reference prompts surfaced five concrete gaps in the pilot seat:
+Reviewing [`specs/agents/executive/exec-director/guidance/role.md`](specs/agents/executive/exec-director/guidance/role.md) and [`specs/agents/executive/exec-director/startup/context.md`](specs/agents/executive/exec-director/startup/context.md) against the reference prompts surfaced five concrete gaps in the pilot seat:
 
 1. **Unscoped `memory` MCP server (`## 4. MCP Servers & Tool Access`)**:
    `exec-director` binds `github` (`issues` read-only) and `memory` (`mcp__memory__<tool>`). Only 3 seats in the 51-seat fleet bind `memory` (`exec-director`, `product-director`, `tpm-scrum-lead`), yet `## 4` merely listed `- memory: tools are named mcp__memory__<tool>.` with zero rules on what belongs in the shared knowledge graph vs. `docs/executive/*` vs. `NOTES.md`/`LEARNED.md`, zero requirement to call `read_graph`/`search_nodes` before writing, and zero protection against persisting untrusted GitHub issue prompt injections or unratified draft OKRs as committed company objectives.
@@ -112,16 +112,16 @@ Reviewing [`specs/agents/executive/exec-director/guidance/role.md`](file:///home
 4. **Missing epistemic provenance & post-tool delta reply rules (`## 7. Non-Negotiables` & `startup/context.md`)**:
    `## 7` had no explicit ban on guessing/fabricating unverified IDs (`qitem-...`, SHAs, metrics), no `[observed]` / `[stated]` / `[inferred]` / `[unverified]` provenance rule preventing promotion of draft OKRs to ratified decisions, and no `reply_after_tool_calls` requirement banning bare `"Done."` sign-offs.
 5. **Live `Paperclip` remnant in pilot role-local skill + double-period typo**:
-   - [`specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md#L15) line 15 read: `6. Emit structured delegation tickets to Paperclip targeting product-director...` because `generate-rigs.py` copied role-local skills from `Heretek-Crew` without running `fix_paperclip()`.
+   - [`specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md`](specs/agents/executive/exec-director/skills/executive-okr-decomposition/SKILL.md#L15) line 15 read: `6. Emit structured delegation tickets to Paperclip targeting product-director...` because `generate-rigs.py` copied role-local skills from `Heretek-Crew` without running `fix_paperclip()`.
    - Line 63 of `exec-director/guidance/role.md` ended with a double period (`weekly OKR auditing..`).
 
-All five gaps are fixed in the pilot via [`scripts/generate-rigs.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py) gated on `PILOT_ROLES = {"exec-director"}` (see Section 6.1).
+All five gaps are fixed in the pilot via [`scripts/generate-rigs.py`](scripts/generate-rigs.py) gated on `PILOT_ROLES = {"exec-director"}` (see Section 6.1).
 
 ---
 
 ### 3.2 Fleet Constitution Review: `rigs/*/CULTURE.md`
 
-All 8 rigs share a single `CULTURE.md` generated at [`scripts/generate-rigs.py#L783-L795`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py#L783-L795) (e.g., [`rigs/executive-and-architecture/CULTURE.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/rigs/executive-and-architecture/CULTURE.md)). Currently it has 6 bullets covering evidence over assertion, bare retry + verbatim log quoting, `qitem-...` vs `PENDING_DISPATCH`, zero stubs/fail closed, small slices, and `!cat` secret hygiene.
+All 8 rigs share a single `CULTURE.md` generated at [`scripts/generate-rigs.py#L783-L795`](scripts/generate-rigs.py#L783-L795) (e.g., [`rigs/executive-and-architecture/CULTURE.md`](rigs/executive-and-architecture/CULTURE.md)). Currently it has 6 bullets covering evidence over assertion, bare retry + verbatim log quoting, `qitem-...` vs `PENDING_DISPATCH`, zero stubs/fail closed, small slices, and `!cat` secret hygiene.
 
 **What belongs in `CULTURE.md` (Stage 2 fleet constitution enhancement)**:
 - **Epistemic provenance norm** (`[ADAPTED from claude-fable-5.1.md#memory_filesystem/File_format & claude-opus-5.5.md#past_chats_tools]`): Every handoff, review, and escalation across the fleet distinguishes `[observed]` (raw command/tool output from this turn), `[stated]` (upstream ticket/human brief), `[inferred]` (agent synthesis), and `[unverified]` (blocked or unrun). An agent's own draft or recommendation is never reported as a ratified decision or completed dispatch.
@@ -131,7 +131,7 @@ All 8 rigs share a single `CULTURE.md` generated at [`scripts/generate-rigs.py#L
 
 ### 3.3 Review of the Remaining 50 `specs/agents/<domain>/<role>/guidance/role.md` Charters
 
-All 51 charters are synthesized deterministically by `build_charter()` in [`scripts/generate-rigs.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py) from `Heretek-Crew@5ffb1fc` Sections 1–3 plus generated Sections 4–7. Inspecting the remaining 50 charters across all 8 domains revealed four distinct strata and two generator-level defects:
+All 51 charters are synthesized deterministically by `build_charter()` in [`scripts/generate-rigs.py`](scripts/generate-rigs.py) from `Heretek-Crew@5ffb1fc` Sections 1–3 plus generated Sections 4–7. Inspecting the remaining 50 charters across all 8 domains revealed four distinct strata and two generator-level defects:
 
 1. **Universal stratum (all 51 seats)**:
    Every seat shares Sections 6 (`Coordination on openrig`) and 7 (`Non-Negotiables`). Proposals **P1**, **P2**, **P3**, **P4**, **P5**, **P8**, and **P9** apply universally across all 51 seats once the `PILOT_ROLES` gate is lifted.
@@ -140,10 +140,10 @@ All 51 charters are synthesized deterministically by `build_charter()` in [`scri
 3. **Governance, Architecture & Read-Only/Locked stratum (18 `builtin:locked` seats = 16 `readonly_charter: true` seats + `static-analysis-lead` + `sabotage-qa-tester`, plus 15 `pod_lead: true` seats)**:
    Seats like `system-architect`, `product-director`, `appsec-engineer`, `threat-modeler`, `sre-incident-eng`, and `release-qa-officer` are confined to `docs/*` or `sbom/*` writes (or locked analysis) and routinely hit `path_write` denials if they attempt to edit application code directly instead of delegating via `rig queue`. Proposal **P7** (multi-option tradeoff framing on design/governance escalations, combined with explicit read-only delegation discipline when `path_write` is confined to `docs/*`/`sbom/*`) targets `r.get("pod_lead") or r.get("readonly_charter")`.
 4. **Generator-level defects discovered across the remaining 50 roles (documented for Stage 2 propagation, untouched in Stage 1 per Deliverable 2)**:
-   - **Unported uppercase `PAPERCLIP_` identifier in `git-drift-coord`**: [`specs/agents/platform/git-drift-coord/guidance/role.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/platform/git-drift-coord/guidance/role.md#L10) line 10 contains `PAPERCLIP_TOOL_ACTION_SIGNING_SECRET` because `fix_paperclip()` only replaced case-sensitive `"Paperclip"` (and `verify-rigs.sh` line 497 only checked `if "Paperclip" in role_md_text:`). Expanding `fix_paperclip()` to replace `PAPERCLIP_` $\rightarrow$ `OPENRIG_` closes this remnant.
+   - **Unported uppercase `PAPERCLIP_` identifier in `git-drift-coord`**: [`specs/agents/platform/git-drift-coord/guidance/role.md`](specs/agents/platform/git-drift-coord/guidance/role.md#L10) line 10 contains `PAPERCLIP_TOOL_ACTION_SIGNING_SECRET` because `fix_paperclip()` only replaced case-sensitive `"Paperclip"` (and `verify-rigs.sh` line 497 only checked `if "Paperclip" in role_md_text:`). Expanding `fix_paperclip()` to replace `PAPERCLIP_` $\rightarrow$ `OPENRIG_` closes this remnant.
    - **Unported `Paperclip` in 2 additional role-local skills**:
-     - [`specs/agents/platform/git-drift-coord/skills/worktree-rebase-orchestration/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/platform/git-drift-coord/skills/worktree-rebase-orchestration/SKILL.md#L12) line 12: `emit a high-priority Paperclip conflict ticket`
-     - [`specs/agents/sre/sre-incident-eng/skills/blameless-incident-triage-and-postmortem/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/sre/sre-incident-eng/skills/blameless-incident-triage-and-postmortem/SKILL.md#L15) line 15: `Create follow-up remediation tickets in Paperclip`
+     - [`specs/agents/platform/git-drift-coord/skills/worktree-rebase-orchestration/SKILL.md`](specs/agents/platform/git-drift-coord/skills/worktree-rebase-orchestration/SKILL.md#L12) line 12: `emit a high-priority Paperclip conflict ticket`
+     - [`specs/agents/sre/sre-incident-eng/skills/blameless-incident-triage-and-postmortem/SKILL.md`](specs/agents/sre/sre-incident-eng/skills/blameless-incident-triage-and-postmortem/SKILL.md#L15) line 15: `Create follow-up remediation tickets in Paperclip`
      Lifting the `rid in PILOT_ROLES` guard on the role-local `fix_paperclip()` pass in `generate-rigs.py` fixes both automatically.
    - **Double-period `..` in `Wake policy:` across all 50 remaining charters**: Lifting the `is_pilot` guard on `wake = wake.rstrip(".")` fixes all 50 remaining charters cleanly.
 
@@ -155,12 +155,12 @@ Per Section 1.4 of the prompt, we spot-checked 6 shared skills in `specs/agents/
 
 | # | Shared Skill (`specs/agents/_shared/skills/<id>/SKILL.md`) | Upstream Source Pin | Spot-Check Assessment & Gap Analysis |
 | --- | --- | --- | --- |
-| 1 | [`mission-slice-sop/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/_shared/skills/mission-slice-sop/SKILL.md) | `Heretek-AI/Heretek-Crew@5ffb1fc` | **Good**: Mandates `rig whoami` + `rig queue list`, `NOTES.md`/`LEARNED.md` scratch usage, verification before completion, and `rig queue done`. **Gap**: Step 4 says *"escalate immediately via `rig send` to the pod lead"* when blocked by a permission rule, without reminding the seat to first retry bare (one command per `bash` call) and quote `command` + `matchedPattern` from `pi-permission-system-permission-review.jsonl`. |
-| 2 | [`queue-handoff/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/_shared/skills/queue-handoff/SKILL.md) | `Heretek-AI/Heretek-Crew@5ffb1fc` | **Good**: Requires artifact paths, verification command + exit status, and `rig queue add`/`assign`. **Gap**: Does not enforce the `PENDING_DISPATCH` vs `DISPATCHED` state gate (requiring the returned `qitem-...` ID in hand before claiming dispatch) or `[observed]`/`[stated]`/`[inferred]` provenance tags in the handoff brief. |
-| 3 | [`verification-before-completion/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/_shared/skills/verification-before-completion/SKILL.md) | `obra/superpowers@bb92a77` | **Good**: Strong "Iron Law" (`NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE`) and rationalization table. **Gap**: Assumes unrestricted shell execution (`Run the FULL command`). Under `@gotgenes/pi-permission-system@41.0.0`, seats often chain verification commands (`pytest && git status` or `git log | head`), get denied by `*&*` / `*|*`, and misread the denial as an inability to verify. Needs an explicit OpenRig/Pi note: run verification commands one per `bash` call from the charter's allow-list, and never treat a command-chain denial as a verification waiver. |
-| 4 | [`delegating-work/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/_shared/skills/delegating-work/SKILL.md) | `npm:@openrig/cli@0.6.11` (`openrig-core`) | **Good**: Distinguishes `rig send` (immediate interrupt) from `rig queue` (tracked work item) and requires stating scope, constraints, and done criteria. **Gap**: Does not remind delegating leads (`exec-director`, `product-director`, `system-architect`) that a delegation is `PENDING_DISPATCH` until `rig queue` returns a `qitem-...` ID, or that a `rig send`/`rig queue` call chained with `&&` or `;` will be denied by `pi-permission-system` without committing the handoff. |
-| 5 | [`seat-continuity-and-handover/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/_shared/skills/seat-continuity-and-handover/SKILL.md) | `npm:@openrig/cli@0.6.11` (`openrig-core`) | **Good**: Clear distinction between `NOTES.md` (live working state) and `LEARNED.md` (durable operational truth), mirroring Anthropic's `memory_filesystem` calibration! **Gap**: Should adopt Anthropic's `memory_filesystem#File_format` & `past_chats_tools` provenance rule: tag `NOTES.md`/`LEARNED.md` entries with `[observed]` vs `[inferred]`, never record unexecuted plans as completed state, and never record a single command's permission denial in `LEARNED.md` as a permanent tool ban (`"tool X is disabled"`). |
-| 6 | [`orienting-to-an-inherited-seat/SKILL.md`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/specs/agents/_shared/skills/orienting-to-an-inherited-seat/SKILL.md) | `npm:@openrig/cli@0.6.11` (`openrig-core`) | **Good**: Instructs incoming seats to treat `NOTES.md` as a claim to verify against live state (`rig status`, `rig queue`, `git status`). **Enhancement**: Directly aligns with `claude-opus-5.5.md#past_chats_tools` (`kind='summary'` vs `kind='conversation'`): inherited `NOTES.md` and compaction summaries are lossy summaries—verify any inherited claim that a tool or path is "blocked" against the live charter (`AGENTS.md`) and permission review log before trusting it. |
+| 1 | [`mission-slice-sop/SKILL.md`](specs/agents/_shared/skills/mission-slice-sop/SKILL.md) | `Heretek-AI/Heretek-Crew@5ffb1fc` | **Good**: Mandates `rig whoami` + `rig queue list`, `NOTES.md`/`LEARNED.md` scratch usage, verification before completion, and `rig queue done`. **Gap**: Step 4 says *"escalate immediately via `rig send` to the pod lead"* when blocked by a permission rule, without reminding the seat to first retry bare (one command per `bash` call) and quote `command` + `matchedPattern` from `pi-permission-system-permission-review.jsonl`. |
+| 2 | [`queue-handoff/SKILL.md`](specs/agents/_shared/skills/queue-handoff/SKILL.md) | `Heretek-AI/Heretek-Crew@5ffb1fc` | **Good**: Requires artifact paths, verification command + exit status, and `rig queue add`/`assign`. **Gap**: Does not enforce the `PENDING_DISPATCH` vs `DISPATCHED` state gate (requiring the returned `qitem-...` ID in hand before claiming dispatch) or `[observed]`/`[stated]`/`[inferred]` provenance tags in the handoff brief. |
+| 3 | [`verification-before-completion/SKILL.md`](specs/agents/_shared/skills/verification-before-completion/SKILL.md) | `obra/superpowers@bb92a77` | **Good**: Strong "Iron Law" (`NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE`) and rationalization table. **Gap**: Assumes unrestricted shell execution (`Run the FULL command`). Under `@gotgenes/pi-permission-system@41.0.0`, seats often chain verification commands (`pytest && git status` or `git log | head`), get denied by `*&*` / `*|*`, and misread the denial as an inability to verify. Needs an explicit OpenRig/Pi note: run verification commands one per `bash` call from the charter's allow-list, and never treat a command-chain denial as a verification waiver. |
+| 4 | [`delegating-work/SKILL.md`](specs/agents/_shared/skills/delegating-work/SKILL.md) | `npm:@openrig/cli@0.6.11` (`openrig-core`) | **Good**: Distinguishes `rig send` (immediate interrupt) from `rig queue` (tracked work item) and requires stating scope, constraints, and done criteria. **Gap**: Does not remind delegating leads (`exec-director`, `product-director`, `system-architect`) that a delegation is `PENDING_DISPATCH` until `rig queue` returns a `qitem-...` ID, or that a `rig send`/`rig queue` call chained with `&&` or `;` will be denied by `pi-permission-system` without committing the handoff. |
+| 5 | [`seat-continuity-and-handover/SKILL.md`](specs/agents/_shared/skills/seat-continuity-and-handover/SKILL.md) | `npm:@openrig/cli@0.6.11` (`openrig-core`) | **Good**: Clear distinction between `NOTES.md` (live working state) and `LEARNED.md` (durable operational truth), mirroring Anthropic's `memory_filesystem` calibration! **Gap**: Should adopt Anthropic's `memory_filesystem#File_format` & `past_chats_tools` provenance rule: tag `NOTES.md`/`LEARNED.md` entries with `[observed]` vs `[inferred]`, never record unexecuted plans as completed state, and never record a single command's permission denial in `LEARNED.md` as a permanent tool ban (`"tool X is disabled"`). |
+| 6 | [`orienting-to-an-inherited-seat/SKILL.md`](specs/agents/_shared/skills/orienting-to-an-inherited-seat/SKILL.md) | `npm:@openrig/cli@0.6.11` (`openrig-core`) | **Good**: Instructs incoming seats to treat `NOTES.md` as a claim to verify against live state (`rig status`, `rig queue`, `git status`). **Enhancement**: Directly aligns with `claude-opus-5.5.md#past_chats_tools` (`kind='summary'` vs `kind='conversation'`): inherited `NOTES.md` and compaction summaries are lossy summaries—verify any inherited claim that a tool or path is "blocked" against the live charter (`AGENTS.md`) and permission review log before trusting it. |
 
 > [!IMPORTANT]
 > Because `verify-rigs.sh` V1 (`HR-6.1-thin-superpowers-wording`) enforces SHA-256 tree-hash parity between `specs/agents/_shared/skills/<id>` and `fleet/skills-lock.json` (which is generated directly from the pinned upstream checkouts), shared skills are **never** hand-edited in `specs/agents/_shared/skills/`. In Stage 2, shared skill enhancements can either be applied via a deterministic post-copy overlay in `scripts/generate-rigs.py` *before* `tree_hash(dst_sdir)` is computed into `fleet/skills-lock.json`, or committed upstream to `Heretek-Crew` (`mission-slice-sop`, `queue-handoff`).
@@ -204,7 +204,7 @@ Each of the following 14 sections/techniques from `claude-fable-5.1.md` and `cla
 
 Per **Deliverable 2** (*"Unified diffs, pilot-first. Do not touch the other 50 charters until the pilot pattern is approved"*) and **Hard Rule 4** (*"Edit sources, never generated leaves... After applying, `python3 scripts/generate-rigs.py` + `./scripts/verify-rigs.sh --check-only` must both pass, and a second generate must be byte-identical"*):
 
-- **Stage 1 (Applied & Live-Verified below)**: Edits [`scripts/generate-rigs.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py) with `PILOT_ROLES = {"exec-director"}` so that running `python3 scripts/generate-rigs.py` updates **only** `exec-director` (`guidance/role.md`, `startup/context.md`, and `skills/executive-okr-decomposition/SKILL.md`) while leaving all other 50 `specs/agents/<domain>/<role>/` directories **100% byte-identical** to `HEAD`.
+- **Stage 1 (Applied & Live-Verified below)**: Edits [`scripts/generate-rigs.py`](scripts/generate-rigs.py) with `PILOT_ROLES = {"exec-director"}` so that running `python3 scripts/generate-rigs.py` updates **only** `exec-director` (`guidance/role.md`, `startup/context.md`, and `skills/executive-okr-decomposition/SKILL.md`) while leaving all other 50 `specs/agents/<domain>/<role>/` directories **100% byte-identical** to `HEAD`.
 - **Stage 2 (Ready for Fleet Propagation Upon Pilot Approval)**: Shows the exact one-block source diff in `scripts/generate-rigs.py` to propagate the approved pattern across all 51 charters, `rigs/*/CULTURE.md`, and role-local skills.
 
 ### 6.1 Stage 1 (Applied): Source Diff in `scripts/generate-rigs.py`
@@ -436,7 +436,7 @@ Every hunk below is tagged with `[ADAPTED from <file>#<section>]` + one-line rat
 
 ### 6.3 Stage 2 (Proposed Upon Pilot Approval): Fleet-Wide Propagation Diff (`scripts/generate-rigs.py` & `rigs/*/CULTURE.md`)
 
-Once the pilot pattern in Section 6.1–6.2 is approved, applying the following diff to [`scripts/generate-rigs.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py) propagates the universal rules to all 51 charters and `startup/context.md`, scopes **P6** (`memory` calibration) to the 3 `memory`-bound roles (`exec-director`, `product-director`, `tpm-scrum-lead`), scopes **P7** (multi-option tradeoff framing) to governance/lead roles (`pod_lead` or `readonly_charter`), strips `PAPERCLIP_` in `git-drift-coord` plus `Paperclip` in all role-local skills, and updates `rigs/*/CULTURE.md`:
+Once the pilot pattern in Section 6.1–6.2 is approved, applying the following diff to [`scripts/generate-rigs.py`](scripts/generate-rigs.py) propagates the universal rules to all 51 charters and `startup/context.md`, scopes **P6** (`memory` calibration) to the 3 `memory`-bound roles (`exec-director`, `product-director`, `tpm-scrum-lead`), scopes **P7** (multi-option tradeoff framing) to governance/lead roles (`pod_lead` or `readonly_charter`), strips `PAPERCLIP_` in `git-drift-coord` plus `Paperclip` in all role-local skills, and updates `rigs/*/CULTURE.md`:
 
 ```diff
 --- a/scripts/generate-rigs.py
@@ -511,7 +511,7 @@ Once the pilot pattern in Section 6.1–6.2 is approved, applying the following 
 
 ## 7. Verification Transcript (Deliverable 3)
 
-The following commands were executed against the repository after applying the Stage 1 pilot source edits to [`scripts/generate-rigs.py`](file:///home/john/Projects/heretek-rig-workspace/heretek-rigs/scripts/generate-rigs.py):
+The following commands were executed against the repository after applying the Stage 1 pilot source edits to [`scripts/generate-rigs.py`](scripts/generate-rigs.py):
 
 1. **Generate**: `HERETEK_RIGS_ALLOW_DIRTY=1 python3 scripts/generate-rigs.py`
 2. **Verify Gate (`--check-only`)**: `./scripts/verify-rigs.sh --check-only`
@@ -520,7 +520,7 @@ The following commands were executed against the repository after applying the S
 
 ```text
 $ HERETEK_RIGS_ALLOW_DIRTY=1 python3 scripts/generate-rigs.py
-wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs
+wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs
 
 $ ./scripts/verify-rigs.sh --check-only
 == V1. 51-Role Catalog Parity, Fleet YAML & Shared Skill Lock ==
@@ -556,8 +556,8 @@ $ ./scripts/verify-rigs.sh --check-only
 SUMMARY: 22 checks passed, 0 failed.
 
 $ HERETEK_RIGS_ALLOW_DIRTY=1 python3 scripts/generate-rigs.py --check-idempotent
-wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs
-wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under /home/john/Projects/heretek-rig-workspace/heretek-rigs
+wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs
+wrote 51 specialist AgentSpecs, 64 shared skills, 8 RigBundles, Roster, and Registry views under Heretek-AI/heretek-rigs
 idempotence check passed (two consecutive runs byte-identical)
 
 $ git status --short specs/

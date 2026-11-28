@@ -1,6 +1,6 @@
 # Red-proofs log — spec-57-generate (QA verifier, 2026-10-23)
 
-Worktree: /home/john/Projects/heretek-rig-workspace/heretek-rigs/.lane/trees/spec-57-generate
+Worktree: .lane/trees/spec-57-generate
 Branch: docs/issue-57-generate-trackers @ 6fd6611 (verified via `git log --oneline -2`;
 pre-run `git status --short` clean; post-run clean — see revert proofs below).
 Inputs read from disk: AGENTS.md, /home/john/.opencode/plan/issue-57-generate-trackers-plan.md

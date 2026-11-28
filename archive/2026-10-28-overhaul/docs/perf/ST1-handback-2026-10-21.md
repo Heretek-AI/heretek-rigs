@@ -9,8 +9,8 @@ Premise check (allowed-path evidence only):
 - B2 ledger TOOLING-B2-RIG6.md records ST-1 follow-up shape: one-line grafana binding post-B1-merge, sabotage bump deferred pending B1 fix. Work description is valid.
 
 Scope denials (verbatim tool output, no paraphrase):
-1. [pi-permission-system] Denied by policy: path_read for tool read for path /home/john/Projects/heretek-rig-workspace/heretek-rigs-selftakeover/fleet/mcp-servers.yaml (rule fleet star).
-2. [pi-permission-system] Denied by policy: path for tool edit for path /home/john/Projects/heretek-rig-workspace/heretek-rigs-selftakeover/fleet/fleet.yaml (rule fleet star).
+1. [pi-permission-system] Denied by policy: path_read for tool read for path <heretek-rigs-selftakeover>/fleet/mcp-servers.yaml (rule fleet star).
+2. [pi-permission-system] Denied by policy: path for tool edit for path <heretek-rigs-selftakeover>/fleet/fleet.yaml (rule fleet star).
 
 Policy source: specs agents qa load-stress-tester runtime policy-enforcement.json shows path_write allows only tests load star and docs perf star, with fleet star deny and scripts star deny. Bash allows only k6 run, rig whoami, rig ps, rig queue, rig send, rig capture, rig transcript, plus read-only git status diff log show. Python regen and verify script are not runnable in this seat.
 
